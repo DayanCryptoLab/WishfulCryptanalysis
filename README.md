@@ -18,15 +18,9 @@ The original project materials may be used, modified, and redistributed for nonc
 
 ## Tianwen Agent
 
-Tianwen Agent is undergoing internal testing and joint testing with other teams. We aim to release the agent soon.
+Tianwen Agent v1.0.0 is available under its noncommercial license. The source release includes a local Web Console and three synthetic cryptography examples. The quickstart uses GLM with your own API key.
 
-The planned release will run locally using your own API key. GLM is the example provider. Support for other OpenAI-compatible providers is planned through a configurable API base URL and model name.
-
-1. Set your provider's API key.
-2. Start the agent locally and open its web dashboard.
-3. Run the bundled example and review the agents' proposals and independent verification results.
-
-[Tianwen Agent framework overview](agent-framework/README.md)
+[Source and quickstart](tianwen-agent/README.md) · [Framework overview](agent-framework/README.md) · [Agent license](tianwen-agent/LICENSE)
 
 ## AES challenges
 

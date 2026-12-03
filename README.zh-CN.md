@@ -18,15 +18,9 @@
 
 ## 天问 Agent
 
-天问 Agent 正在进行内部测试，也在与其他团队联合测试。我们计划近期发布。
+天问 Agent v1.0.0 源码已按非商业许可证发布，包含本地 Web 控制台和三个合成密码学示例。快速开始使用读者自己的 GLM API 密钥。
 
-发布版计划支持使用自己的 API 密钥在本地运行，以 GLM 为接入示例。我们也计划支持通过配置 API 基础地址和模型名称，接入其他兼容 OpenAI 接口的服务商。
-
-1. 配置所选服务商的 API 密钥。
-2. 在本地启动 Agent，打开 Web 面板。
-3. 运行随附示例，查看 Agent 的提案和独立核验结果。
-
-[天问 Agent 框架概览](agent-framework/README.zh-CN.md)
+[源码和快速开始](tianwen-agent/README.zh-CN.md) · [框架概览](agent-framework/README.zh-CN.md) · [Agent 许可证](tianwen-agent/LICENSE)
 
 ## AES 挑战
 
