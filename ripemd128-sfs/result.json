@@ -34,6 +34,16 @@
       ]
     }
   },
+  "complexity": {
+    "status": "estimate",
+    "basis": "Extrapolated from stage measurements for one tested starting point.",
+    "time": {
+      "unit": "full RIPEMD-128 compression-function equivalents",
+      "log2_range": [49.3, 50.2]
+    },
+    "space": "O(1)",
+    "end_to_end_search_elapsed_seconds": null
+  },
   "prior_work": {
     "citation": "Franck Landelle and Thomas Peyrin, Cryptanalysis of Full RIPEMD-128, Journal of Cryptology, 2016",
     "result": "theoretical full 64-step semi-free-start collision attack",
