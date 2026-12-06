@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Semi-free-start collision for the full 64-step RIPEMD-128 compression function",
+    "zh": "RIPEMD-128 全 64 步压缩函数半自由起始碰撞"
+  },
+  "algorithm": "RIPEMD-128",
+  "target": "compression function",
+  "result": "semi-free-start collision",
+  "steps_per_branch": 64,
+  "feed_forward_included": true,
+  "chaining_value": {
+    "bits": 128,
+    "selection": "one freely chosen value shared by both blocks"
+  },
+  "message_blocks": {
+    "count": 2,
+    "bits_each": 512,
+    "distinct": true
+  },
+  "matching_output_bits": 128,
+  "verification": {
+    "status": "verified locally",
+    "verified_collision_pairs": 1,
+    "published_known_answer_tests_passed": 5,
+    "reference_test_vectors": "https://homes.esat.kuleuven.be/~bosselae/ripemd160.html",
+    "witness_commitment": {
+      "sha256": "d8adb141ed978312d2562e55d8766172d66d781595619181d6d8a71e6ae24b71",
+      "encoding": "Concatenate the shared chaining value, first message block, second message block, and common compression output. Each component consists of 32-bit words encoded in little-endian order, in its original word order.",
+      "component_bytes": [
+        16,
+        64,
+        64,
+        16
+      ]
+    }
+  },
+  "prior_work": {
+    "citation": "Franck Landelle and Thomas Peyrin, Cryptanalysis of Full RIPEMD-128, Journal of Cryptology, 2016",
+    "result": "theoretical full 64-step semi-free-start collision attack",
+    "estimated_compression_evaluations_log2": 61.57,
+    "url": "https://doi.org/10.1007/s00145-015-9213-5"
+  }
+}
