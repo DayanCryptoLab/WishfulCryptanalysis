@@ -106,7 +106,7 @@ function initializeLeaderboard(records) {
   function render() {
     const terms = normalizeSearch(search.value).trim().split(/\s+/).filter(Boolean);
     const shown = rows.filter((entry) => (family === "all" || family === entry.family)
-      && terms.every((term) => /^[1-4][a-c]-\d+[a-z0-9]*(?:-[a-z0-9]+)*$/.test(term)
+      && terms.every((term) => /^[1-4][a-d]-(?:fs)?\d+[a-z0-9]*(?:-[a-z0-9]+)*$/.test(term)
         ? entry.id === term || entry.witnessIds.has(term)
         : entry.text.includes(term)));
     body.replaceChildren(...shown.flatMap(({ row, details, witnessIds }, index) => {

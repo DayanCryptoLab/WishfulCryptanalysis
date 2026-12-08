@@ -8,13 +8,13 @@
   <title>AES Crunchy Crypto Contest · WishfulCryptanalysis</title>
   <link rel="stylesheet" href="styles.css?v=4">
   <script src="language.js?v=6" defer></script>
-  <script src="aes-zh.js?v=5" defer></script>
-  <script src="records.js?v=5" defer></script>
-  <script src="aes-detail-dm.js" defer></script>
-  <script src="aes-detail-mmo-key.js" defer></script>
+  <script src="aes-zh.js?v=6" defer></script>
+  <script src="records.js?v=6" defer></script>
+  <script src="aes-detail-dm.js?v=2" defer></script>
+  <script src="aes-detail-mmo-key.js?v=2" defer></script>
   <script src="aes-detail-mp.js" defer></script>
   <script src="aes-details.js" defer></script>
-  <script src="site.js?v=6" defer></script>
+  <script src="site.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -62,12 +62,12 @@
 
         <dl class="highlights" aria-label="Verified project highlights" data-i18n="highlights" data-i18n-attr="aria-label">
           <div>
-            <dt data-i18n="highlightSfs">AES-128-MMO semi-free-start</dt>
-            <dd>7 <span data-i18n="rounds">rounds</span></dd>
+            <dt data-i18n="highlightDmSfs">AES-256-DM semi-free-start</dt>
+            <dd>11 <span data-i18n="rounds">rounds</span></dd>
           </div>
           <div>
-            <dt data-i18n="highlightFixed">AES-128-MMO fixed IV</dt>
-            <dd>6 <span data-i18n="rounds">rounds</span></dd>
+            <dt data-i18n="highlightMmoSfs">AES-256-MMO semi-free-start</dt>
+            <dd>9 <span data-i18n="rounds">rounds</span></dd>
           </div>
           <div>
             <dt data-i18n="highlightPairs">Publicly archived AES-128 pairs</dt>
@@ -126,23 +126,25 @@
 
         <div class="rule-grid">
           <article class="rule-card">
-            <p class="rule-label">1A–1C</p>
+            <p class="rule-label">1A–1D</p>
             <h3>Davies–Meyer</h3>
             <p data-i18n="dmDescription">The message block is the AES key. Each compression output XORs in the prior chaining value.</p>
             <ul>
               <li><strong>1A:</strong> <span data-i18n="rule1A">One freely chosen IV, shared by both inputs.</span></li>
               <li><strong>1B:</strong> <span data-i18n="rule1B">One-block collision under the prescribed IV.</span></li>
               <li><strong>1C:</strong> <span data-i18n="rule1C">Two-block collision with different first-block chaining values.</span></li>
+              <li><strong>1D:</strong> <span data-i18n="rule1D">AES-256-DM single-block free-start. The inputs use distinct starting chaining values.</span></li>
             </ul>
           </article>
           <article class="rule-card">
-            <p class="rule-label">2A–2C</p>
+            <p class="rule-label">2A–2D</p>
             <h3>Matyas–Meyer–Oseas</h3>
             <p data-i18n="mmoDescription">The chaining value is the AES key. Each compression output XORs in the message block.</p>
             <ul>
               <li><strong>2A:</strong> <span data-i18n="rule1A">One freely chosen IV, shared by both inputs.</span></li>
               <li><strong>2B:</strong> <span data-i18n="rule2B">A prescribed IV and equal-length inputs of one or two blocks. Two-block inputs have different first-block chaining values.</span></li>
               <li><strong>2C:</strong> <span data-i18n="rule2C">Academic multiblock setting under a prescribed IV. The first-block chaining values may be equal.</span></li>
+              <li><strong>2D:</strong> <span data-i18n="rule2D">AES-256-MMO single-block collisions use full 256-bit starting chaining values. Semi-free-start shares one value. Free-start uses distinct values.</span></li>
             </ul>
           </article>
           <article class="rule-card">

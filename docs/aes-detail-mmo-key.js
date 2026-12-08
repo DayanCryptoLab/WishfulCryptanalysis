@@ -113,6 +113,58 @@ const mmoKeyCases = {
       time: null,
     },
   ],
+  "2D-sfs-256": [
+    {
+      id: "2D-1", rounds: 6,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a generic key.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用通用密钥。",
+      time: null,
+    },
+    {
+      id: "2D-2", rounds: 6,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a generic key.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用通用密钥。",
+      time: null,
+    },
+    {
+      id: "2D-3", rounds: 7,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a generic key.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用通用密钥。",
+      time: "5.24 s (CPU)", timeZh: "5.24 秒（CPU）",
+    },
+    {
+      id: "2D-4", rounds: 8,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a weak key. The reported time covers the run that produced both 2D-4 and 2D-5.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用弱密钥。报告耗时对应同时产生 2D-4 和 2D-5 的一次实验。",
+      time: "4.68 s (shared run)", timeZh: "4.68 秒（两例共用）",
+    },
+    {
+      id: "2D-5", rounds: 8,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a weak key. The reported time covers the run that produced both 2D-4 and 2D-5.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用弱密钥。报告耗时对应同时产生 2D-4 和 2D-5 的一次实验。",
+      time: "4.68 s (shared run)", timeZh: "4.68 秒（两例共用）",
+    },
+    {
+      id: "2D-6", rounds: 8,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a generic key.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用通用密钥。",
+      time: "14.15 s (1 GPU)", timeZh: "14.15 秒（1 张 GPU）",
+    },
+    {
+      id: "2D-7", rounds: 9,
+      en: "One-block semi-free-start collision with a shared 256-bit initial chaining value and a generic key.",
+      zh: "单分组半自由起始碰撞，共用 256 位初始链接值，使用通用密钥。",
+      time: "184.02 s (4 GPUs)", timeZh: "184.02 秒（4 张 GPU）",
+    },
+  ],
+  "2D-fs-256": [
+    {
+      id: "2D-FS1", rounds: 12,
+      en: "One-block free-start collision using two distinct 256-bit initial chaining values.",
+      zh: "单分组自由起始碰撞，两条输入使用不同的 256 位初始链接值。",
+      time: "645.87 s (4 GPUs)", timeZh: "645.87 秒（4 张 GPU）",
+    },
+  ],
   "3A-128": [
     {
       id: "3A-4", rounds: 4,

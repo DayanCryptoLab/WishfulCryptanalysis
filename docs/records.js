@@ -57,9 +57,9 @@ const englishLeaderboardRecords = [
       },
     },
     project: {
-      rounds: 10,
-      detail: "The reported 10-round hit took 0.0862 s on Windows (i9-13900KF, 32 threads). The 8- and 9-round runs took 3.17 s and 0.77 s, respectively.",
-      localWitnesses: "1A-12, 1A-13, 1A-14",
+      rounds: 11,
+      detail: "The 11-round single-block collision took 36.25 s of wall time across 7 GPUs. The new 10-round witness came from an RTX 5090 kernel that hit in 0.0344 s.",
+      localWitnesses: "1A-12, 1A-13, 1A-14, 1A-15, 1A-16",
     },
   },
   {
@@ -155,6 +155,20 @@ const englishLeaderboardRecords = [
     },
   },
   {
+    id: "1D-256",
+    family: "dm",
+    challenge: "1D",
+    label: "Free-start",
+    variant: "AES-256-DM",
+    detail: "Single block with distinct starting chaining values",
+    prior: null,
+    project: {
+      rounds: 13,
+      detail: "The 13-round collision took 18.26 min online across 8 GPUs. The 12-round case also has a complete collision pair.",
+      localWitnesses: "1D-1, 1D-2",
+    },
+  },
+  {
     id: "2A-128",
     family: "mmo",
     challenge: "2A",
@@ -202,6 +216,34 @@ const englishLeaderboardRecords = [
       rounds: 6,
       detail: "Six-round two-block witnesses for AES-CRUNCHY-v1 and ZERO-IV extend the single-block cases 2B-4 and 2B-5. Separate two-block runtimes are unreported. The report also lists native 5-round multiblock witnesses without individual runtimes.",
       localWitnesses: "2C-6r, 2C-5r",
+    },
+  },
+  {
+    id: "2D-sfs-256",
+    family: "mmo",
+    challenge: "2D",
+    label: "Semi-free-start",
+    variant: "AES-256-MMO",
+    detail: "Single block with a shared, freely chosen 256-bit chaining value",
+    prior: null,
+    project: {
+      rounds: 9,
+      detail: "The 9-round generic-key collision took 184.02 s across 4 GPUs. The details include 6-, 7-, and 8-round cases.",
+      localWitnesses: "2D-1, 2D-2, 2D-3, 2D-4, 2D-5, 2D-6, 2D-7",
+    },
+  },
+  {
+    id: "2D-fs-256",
+    family: "mmo",
+    challenge: "2D",
+    label: "Free-start",
+    variant: "AES-256-MMO",
+    detail: "Single block with distinct 256-bit starting chaining values",
+    prior: null,
+    project: {
+      rounds: 12,
+      detail: "The 12-round collision took 645.87 s across 4 GPUs.",
+      localWitnesses: "2D-FS1",
     },
   },
   {

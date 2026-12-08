@@ -24,6 +24,20 @@ const dmCases = {
       en: "Shared IV · Windows, i9-13900KF, 32 threads",
       zh: "共享 IV · Windows，i9-13900KF，32 线程",
     },
+    {
+      id: "1A-15", rounds: 10,
+      en: "Single block · shared, freely chosen IV · RTX 5090",
+      zh: "单分组 · 自由选取的共享 IV · RTX 5090",
+      time: "0.0344 s (winning kernel)",
+      timeZh: "0.0344 秒（命中内核）",
+    },
+    {
+      id: "1A-16", rounds: 11,
+      en: "Single block · shared, freely chosen IV · 7 GPUs",
+      zh: "单分组 · 自由选取的共享 IV · 7 张 GPU",
+      time: "36.25 s (wall clock), 13.30 s (winning RTX 5080 task)",
+      timeZh: "36.25 秒（墙钟），13.30 秒（RTX 5080 命中任务）",
+    },
   ],
   "1B-128": [
     { id: "1B-1", rounds: 2, en: "ZERO-IV · published baseline", zh: "ZERO-IV · 已发表基线", time: null, publicId: true },
@@ -61,5 +75,21 @@ const dmCases = {
     { id: "1C-12", rounds: 9, en: "ZERO-IV · Windows, 32 threads", zh: "ZERO-IV · Windows，32 线程", time: "496.64 s" },
     { id: "1C-13", rounds: 10, en: "AES-CRUNCHY-v1 · Windows, 32 threads", zh: "AES-CRUNCHY-v1 · Windows，32 线程", time: "559.88 s" },
     { id: "1C-14", rounds: 10, en: "ZERO-IV · Windows, 32 threads", zh: "ZERO-IV · Windows，32 线程", time: "90.98 s" },
+  ],
+  "1D-256": [
+    {
+      id: "1D-1", rounds: 12,
+      en: "Single-block free-start control · different starting chaining values",
+      zh: "单分组自由起始对照 · 不同起始链值",
+      time: "30.734 s (wall clock), 1.06 s (winning RTX 5090 task)",
+      timeZh: "30.734 秒（墙钟），1.06 秒（RTX 5090 命中任务）",
+    },
+    {
+      id: "1D-2", rounds: 13,
+      en: "Single-block free-start control · different starting chaining values",
+      zh: "单分组自由起始对照 · 不同起始链值",
+      time: "18.26 min (online wall clock), 30.6003 s (winning kernel)",
+      timeZh: "18.26 分钟（在线阶段墙钟），30.6003 秒（命中内核）",
+    },
   ],
 };
