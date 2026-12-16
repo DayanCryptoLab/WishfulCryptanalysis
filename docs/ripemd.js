@@ -2,6 +2,7 @@ const ripemdPairs = [
   {
     bits: 128,
     steps: 64,
+    workLog2: [49.3, 50.2],
     message1:
       "83b0d2d2700f2ff7aae65e83f62537ae3e88745128d2b18ddce04f01709b08d9088c5cef6044aafbf1aab1e75c6eb4e379150bfe384c49bdd7983111ab7ae437",
     message2:
@@ -11,6 +12,7 @@ const ripemdPairs = [
   {
     bits: 160,
     steps: 50,
+    workLog2: null,
     message1:
       "b3ed502db2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2a250ac8b6d902db6592830727fe5ece84f346455a92ea9cd" +
       "5f42029a8dc748d3a54207349733741700971fe1582dee3a19df0dc0ed8d7668070bd52324804ea0cb126452069d0d1bfa1a5821769f585cb55014f91a91df4a" +
@@ -32,6 +34,7 @@ const ripemdPairs = [
   {
     bits: 160,
     steps: 48,
+    workLog2: [35.21, 35.68],
     message1:
       "55f74861e46acefa116eac0eab2abec379657382bf9de817b2d33355350656e8a76bc374b26b0aaca60b93ece540c25f454acc13ba60c41f70b9189fbe092162" +
       "c4eb020b5e24a84092fd11b8dd74056c6891f4bbc3168c3aa2c55fafa4005db3e30ba14d868d6838b60cdd1b848f49240ded4bcfa81f4ee1ef450521a23dbef4" +
@@ -49,6 +52,7 @@ const ripemdPairs = [
   {
     bits: 160,
     steps: 47,
+    workLog2: [37.81, 38.51],
     message1:
       "90ec50a1bb2ffc9cc4d2429debae02484a26b77bb9317902e838513daf839494bf305ff394406b871a11440d9334a3979d851d90404e58cfe7c4c4d13da936f7" +
       "a68e97640498ea62892826f547679fb6767436c253da4ce73feb23422bef515c6464ce762334c7240cce1e3f33dc96903ea3d5fcdd8c71e7064caef4b278eb48" +
@@ -88,7 +92,22 @@ function renderRipemdValues(list, pair) {
     [outputLabel, pair.output],
   ];
 
-  list.replaceChildren();
+  const workLabel = document.createElement("dt");
+  workLabel.textContent = isChinese ? "估算时间复杂度" : "Estimated time complexity";
+  const work = document.createElement("dd");
+  if (pair.workLog2) {
+    const [low, high] = pair.workLog2.map(exponent => {
+      const sup = document.createElement("sup");
+      sup.textContent = exponent;
+      return sup;
+    });
+    work.append("2", low, "–2", high, isChinese
+      ? ` 次等效 ${pair.steps} 步压缩函数调用`
+      : ` equivalent ${pair.steps}-step compression function calls`);
+  } else {
+    work.textContent = isChinese ? "暂未报告（7 个分组）" : "Not reported for the 7-block pair";
+  }
+  list.replaceChildren(workLabel, work);
   for (const [label, hex] of fields) {
     const term = document.createElement("dt");
     term.textContent = isChinese ? `${label}（十六进制）` : `${label} (hex)`;

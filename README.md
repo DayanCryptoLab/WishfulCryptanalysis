@@ -147,12 +147,14 @@ The [preimage fixture file](hash-challenge-Preimage/results.json) contains compl
 
 ## RIPEMD collisions
 
-| Collision | Shared output (hex) |
-| :--- | :--- |
-| [RIPEMD-128 · 64-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd128.html#record-64) | `cf3fc2d3d393d00095ccbd7e18f47e73` |
-| [RIPEMD-160 · 50-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-50) | `7734db6b597760a1dab8cd58aa6cef0a1808676d` |
-| [RIPEMD-160 · 48-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-48) | `f25a677ad54ecfc253f008a945f19b248d54a041` |
-| [RIPEMD-160 · 47-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-47) | `2fac7b1be9bd954855c394c08b8e9cb0d49accf3` |
+Estimates are in equivalent compression function calls at the indicated step count.
+
+| Collision | Shared output (hex) | Estimated time complexity |
+| :--- | :--- | :--- |
+| [RIPEMD-128 · 64-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd128.html#record-64) | `cf3fc2d3d393d00095ccbd7e18f47e73` | 2<sup>49.3</sup>–2<sup>50.2</sup> |
+| [RIPEMD-160 · 50-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-50) | `7734db6b597760a1dab8cd58aa6cef0a1808676d` | Not reported for the 7-block pair |
+| [RIPEMD-160 · 48-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-48) | `f25a677ad54ecfc253f008a945f19b248d54a041` | 2<sup>35.21</sup>–2<sup>35.68</sup> |
+| [RIPEMD-160 · 47-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-47) | `2fac7b1be9bd954855c394c08b8e9cb0d49accf3` | 2<sup>37.81</sup>–2<sup>38.51</sup> |
 
 <details>
 <summary>RIPEMD-128 · 64-step message pair (64 bytes each, hex)</summary>
