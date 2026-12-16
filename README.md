@@ -4,9 +4,9 @@
 
 **Dayan (大衍) Cryptography Lab, Tsinghua University**
 
-Practical records for reduced-round AES and Keccak challenges.
+Practical results for AES, Keccak, and RIPEMD.
 
-[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [Verify the results](#verify-the-results) · [Citation](#citation)
+[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
 
 Open `docs/index.html` from a local checkout to preview the research site. The interactive AES leaderboard is at `docs/aes.html`.
 
@@ -72,6 +72,22 @@ All 12 cases use one message block. Semi-free-start (SFS) cases use a shared ini
 | `2D-7` | AES-256-MMO | 9 | SFS, generic key | 184.02 s (4 GPUs) |
 | `2D-FS1` | AES-256-MMO | 12 | FS | 645.87 s (4 GPUs) |
 
+### Two-block fixed-IV and single-block free-start collisions
+
+In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The three free-start (FS) cases use distinct initial chaining values and distinct message blocks. All seven cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
+
+| Local ID / archive | Construction | Rounds | Conditions | Measured time |
+| :--- | :--- | ---: | :--- | :--- |
+| `1C-15` / `#90` | AES-192-DM | 6 | Two blocks, `ZERO-IV` | Block 1 took 1,163.1 s and block 2 took 326.45 s |
+| `1C-16` / `#91` | AES-192-DM | 6 | Two blocks, `AES-CRUNCHY-v1` | Block 1 took 539.6 s and block 2 took 360.45 s |
+| `1C-17` / `#92` | AES-256-DM | 11 | Two blocks, `ZERO-IV` | About 8.1 min total (451.56 s + 34.02 s) |
+| `1C-18` / `#93` | AES-256-DM | 11 | Two blocks, `AES-CRUNCHY-v1` | About 20.3 min total (1,213.35 s + 4.29 s) |
+| `1D-3` / `#94` | AES-128-DM | 6 | FS, one CPU core | 92.44 μs per fresh run on average, 0.954 μs per collision amortized |
+| `1D-4` / `#95` | AES-128-DM | 7 | FS, 728 CPU cores across 13 nodes | 9,485.5 s of elapsed search time |
+| `1D-5` / `#96` | AES-192-DM | 7 | FS, one CPU core | 0.439 μs from a cold start, 0.367 μs per collision amortized |
+
+The pairs in `1D-3` and `1D-4` also satisfy the AES-128-MMO free-start conditions. Each pair counts once.
+
 ### Single-key recovery
 
 Both AES-128 tracks require recovery of the full key from chosen plaintexts within the query budget. A complete round key determines the AES-128 master key. The entries below are literature baselines.
@@ -122,6 +138,83 @@ At width 800, the 5-round start-0, 1,278-bit pair took 9.443 ms. At width 1600 a
 | **1600-bit width · 5 rounds · start 73** | A complete 5,758-bit message matches `653bc0f87d264f0857d0` in the extended round window (`b1600-5r-start73-preimage`). Four archived internal states with nonzero capacity also reproduce the target under the raw permutation. The original benchmark reported 45 such states |
 
 The [preimage fixture file](hash-challenge-Preimage/results.json) contains complete messages, partial matches in Keccak's least-significant-bit-first order, and raw states. The runners check these three kinds of records against their corresponding conditions.
+
+</details>
+
+## RIPEMD collisions
+
+| Collision | Shared output (hex) |
+| :--- | :--- |
+| [RIPEMD-128 · 64-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd128.html#record-64) | `cf3fc2d3d393d00095ccbd7e18f47e73` |
+| [RIPEMD-160 · 50-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-50) | `7734db6b597760a1dab8cd58aa6cef0a1808676d` |
+| [RIPEMD-160 · 48-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-48) | `f25a677ad54ecfc253f008a945f19b248d54a041` |
+| [RIPEMD-160 · 47-step standard-IV hash collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ripemd160.html#record-47) | `2fac7b1be9bd954855c394c08b8e9cb0d49accf3` |
+
+<details>
+<summary>RIPEMD-128 · 64-step message pair (64 bytes each, hex)</summary>
+
+**Message 1**
+
+```text
+83b0d2d2700f2ff7aae65e83f62537ae3e88745128d2b18ddce04f01709b08d9088c5cef6044aafbf1aab1e75c6eb4e379150bfe384c49bdd7983111ab7ae437
+```
+
+**Message 2**
+
+```text
+83b0d2d2700f2ff7aae65e83f62537ae3e88745128d2b18ddce04f01709b08d9088c5cef6044aafbf1aab1e75c6eb4e379150bfe384c49bdd7983191ab7ae437
+```
+
+</details>
+
+<details>
+<summary>RIPEMD-160 · 50-step message pair (448 bytes each, hex)</summary>
+
+**Message 1**
+
+```text
+b3ed502db2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2a250ac8b6d902db6592830727fe5ece84f346455a92ea9cd5f42029a8dc748d3a54207349733741700971fe1582dee3a19df0dc0ed8d7668070bd52324804ea0cb126452069d0d1bfa1a5821769f585cb55014f91a91df4a781a1669eaeb426fa84e1f459ce9855740a06baf5f6f762771d00bc141a9f8ccc7eebe3b34ad41a5c39350090dd58ec172a54eba29409059a7edd0110b30b5a48dd4d48e4668a54f3c32be6e701d5e2c783781c9f90d0022f62601101fe021b16ff5875df404db4589839a81fc9217c071be499c6bc17c854b7ab543b43c6ab20e70a6311d5a36aef5d9b6752c6f3e5c46611de84450fa8dbebea5adde0749f93738f3185c2d79eb246f294dfa1aeb47ee87b29aa5f9ee02d6b3c3419a00fc368c52156a44b1430f292a1bea1d1e723672f341c250812df3c2207f3db9b41d6d1d379ba7390e3363374dca7056b7b60870a342cde59d667e5c6d6eba0053dc88b70faf326e0ac9200b023efdec206d1f0eed27384b1e528435be96e754bdb7239e1776f396c880b056246507d95ad3599dd527ac0e9a3026b175d78876af296c
+```
+
+**Message 2**
+
+```text
+b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2a250ac8b6d902db6592830727fe5ece84f346455a92ea9cd5f42029a8dc748d3a54207349733741700971fe1582dee3a19df0dc0ed8d7668070bd52324804ea0cb126452069d0d1bfa1a5821769f5858b55014f91a91df4a781a1669eaeb426fa84e1f459ce9855740a06baf5f6f762771d00bc141a9f8ccc7eebe3b34ad41a5c39350090dd58ec172a54eba29408f59a7edd0110b30b5a48dd4d48e4668a54f3c32be6e701d5e2c783781c9f90d0022f62601101fe021b16ff5875df404db4589839a81fc9217c071be499c6bc18c854b7ab543b43c6ab20e70a6311d5a36aef5d9b6752c6f3e5c46611de84450fa8dbebea5adde0749f93738f3185c2d79eb246f294dfa1aeb47ee87b29aa9f9ee02d6b3c3419a00fc368c52156a44b1430f292a1bea1d1e723672f341c250812df3c2207f3db9b41d6d1d379ba7390e3363374dca7056b7b60870a342cde79d667e5c6d6eba0053dc88b70faf326e0ac9200b023efdec206d1f0eed27384b1e528435be96e754bdb7239e1776f396c880b056246507d95ad3599dd527ac0e9a3126b175d78876af296c
+```
+
+</details>
+
+<details>
+<summary>RIPEMD-160 · 48-step message pair (320 bytes each, hex)</summary>
+
+**Message 1**
+
+```text
+55f74861e46acefa116eac0eab2abec379657382bf9de817b2d33355350656e8a76bc374b26b0aaca60b93ece540c25f454acc13ba60c41f70b9189fbe092162c4eb020b5e24a84092fd11b8dd74056c6891f4bbc3168c3aa2c55fafa4005db3e30ba14d868d6838b60cdd1b848f49240ded4bcfa81f4ee1ef450521a23dbef4e621f978cbbfcef497280fb2aacf9c09f0525d7bfaa316966a18b8b8be498e77b9eac8648df00b522159cc4f63d920e9e33a068639ad1bb7e2dfc2fde7042c53f36e2728152e11a841ee8eec14a1f459075fbab47014cac9f5fa89c4b0d247aa331daf813c7d154d889d355ca69321977c8a329f1e1ec7459c2faed87902d7ddade7548f4c4a87ca6e6d2e493b37a7072e4d4f9a5b2b767af317c5a3ed13e6afddb8aa2d643712170c72f6a980d7b911e5d844c25340e5f2496d1e91181a51eb
+```
+
+**Message 2**
+
+```text
+55f64861e46acefa116eac0eab2abec379657382bf9de817b2d33355350656e8a76bc374b26b0aaca60b93ece540c25f454acc13ba60c41f70b9189fbe092162c4eb020b5e24a84092fd11b8dd74056c6891f4bbc3168c3aa2c55fafa4005db3e30ba14d868d6838b60cdd1b848f49240ded4bcf981f4ee1ef450521a23dbef4e621f978cbbfcef497280fb2aacf9c09f0525d7bfaa316966a18b8b8be498e77b9eac8648df00b522159cc4f63d920e9e33a068639ad1bbbe2dfc2fde7042c53f36e2728152e11a841ee8eec14a1f459075fbab47014cac9f5fa89c4b0d247aa331daf813c7d154d889d355ca69321977c8a329f1e1ec6459c2faed87902d7ddade7548f4c4a87ca6e6d2e493b37a7072e4d4f9a5b2b767af317c5a3ed13e6afddb8aa2d643712170c72f6a980d7b911e5d844c25340e572496d1e91181a51eb
+```
+
+</details>
+
+<details>
+<summary>RIPEMD-160 · 47-step message pair (512 bytes each, hex)</summary>
+
+**Message 1**
+
+```text
+90ec50a1bb2ffc9cc4d2429debae02484a26b77bb9317902e838513daf839494bf305ff394406b871a11440d9334a3979d851d90404e58cfe7c4c4d13da936f7a68e97640498ea62892826f547679fb6767436c253da4ce73feb23422bef515c6464ce762334c7240cce1e3f33dc96903ea3d5fcdd8c71e7064caef4b278eb4875b6462e131e64a4c28ccd78877a13435e23945bbc685d516c8dcf5a9fb05a94ec26bd38b151f1d6f82f0a09060b45fb9703b2dcb3d359fe727af91cd206e8c3b34aa38887cb112b61f7eb659c10179108a64a3b09dc49f5ce625a77fa37e0afebbba86d2d8f5f5639996604c5a9e3f6bee298f6636de725b996d759b0f059b29e319e1fb5ec3540699b551ee9eb7bf347ff5ae4805d6cfd0dd75c355c463fb65b3fb92b4739340243cb6586e8bf9d7284e2b94ac92545b334f6309aec54efae0f3b62cb88dcc416babcc8848e31725a5dd400b658d94eed5db78ddd7ed885630b0d5c385c651727bcf7bc9eb9759de4159b3d1ba7a26fd87e23d203462cbd7ebd953f28c342617fae53916448b77ee3071c24ea0dfc6e417283ed3b185a2db4014199068c46635f854d97e7f757c81ac55b888ef1d9af15ca2000592b6e4babfc7e75168a5ac1f06857fba1a5352b7015e64c4b6174f832ba6aa3e8651224a03417455e74f58b9bcccc74ecdbe7579398e0973815ad502b30a1895a6c697afe
+```
+
+**Message 2**
+
+```text
+90ed50a1bb2ffc9cc4d2429debae02484a26b77bb9317902e838513daf839494bf305ff394406b871a11440d9334a3979d851d90404e58cfe7c4c4d13da936f7a68e97640498ea62892826f547679fb6767436c253da4ce73feb23422bef515c6464ce762334c7240cce1e3f33dc96903ea3d5fcdd8c7167064caef4b278eb4875b6462e131e64a4c28ccd78877a13435e23945bbc685d516c8dcf5a9fb05a94ec26bd38b151f1d6f82f0a09060b45fb9703b2dcb3535afe727af91cd206e8c3b34aa38887cb112b61f7eb659c10179108a64a3b09dc49f5ce625a77fa37e0afebbba86d2d8f5f5639996604c5a9e3f6bee298f6236de725b996d759b0f059b29e319e1fb5ec3540699b551ee9eb7bf347ff5ae4805d6cfd0dd75c355c463fb65b3fb92b4739340243cb6586e8bf9d7284e2b94ac9e544b334f6309aec54efae0f3b62cb88dcc416babcc8848e31725a5dd400b658d94eed5db78ddd7ed885630b0d5c385c651727bcf7bc9eb9759de4159b3d1ba7b26fd87e23d203462cbd7ebd953f28c342617fae53916448b77ee3071c24ea0dfc6e417283ed3b185a2db4014199068c46635f854d97e7f757c81ac55b888ef1d9af95ca2000592b6e4babfc7e75168a5ac1f06857fba1a5352b7015e64c4b6174f832ba6aa3e8651224a03417455e74f58b9bcccc74ecdbe7579398e09738152d512b30a1895a6c697afe
+```
 
 </details>
 
