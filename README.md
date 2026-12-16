@@ -88,6 +88,8 @@ In the four fixed-IV cases, the chaining values differ after the first block and
 | `1D-6` / `#97` | AES-192-DM | 8 | FS, 1 or 12 CPU cores | About 19.2 ms per collision on one core or 1.97 ms on 12 cores |
 | `1D-7` / `#98` | AES-192-DM | 9 | FS, about 1,800 CPU cores | 17 min 44 s of search time |
 
+Based on benchmark timings, the estimated time complexity is 2<sup>16.90</sup> eight-round AES-192 evaluations for `1D-6` and 2<sup>42.60</sup> nine-round AES-192 evaluations for `1D-7`.
+
 The pairs in `1D-3` and `1D-4` also satisfy the AES-128-MMO free-start conditions. Each pair counts once.
 
 ### Single-key recovery

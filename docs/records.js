@@ -192,7 +192,7 @@ const englishLeaderboardRecords = [
     prior: null,
     project: {
       rounds: 9,
-      detail: "The 9-round search took 17 min 44 s on about 1,800 CPU cores. At 8 rounds, each collision took about 19.2 ms on one core or 1.97 ms on 12 cores.",
+      detail: "The 9-round search took 17 min 44 s on about 1,800 CPU cores. At 8 rounds, each collision took about 19.2 ms on one core or 1.97 ms on 12 cores. Based on benchmark timings, the estimated time complexity is 2^16.90 AES-192 evaluations at 8 rounds and 2^42.60 at 9 rounds.",
       localWitnesses: "1D-7, 1D-6, 1D-5",
     },
   },
