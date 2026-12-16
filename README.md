@@ -74,7 +74,7 @@ All 12 cases use one message block. Semi-free-start (SFS) cases use a shared ini
 
 ### Two-block fixed-IV and single-block free-start collisions
 
-In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The three free-start (FS) cases use distinct initial chaining values and distinct message blocks. All seven cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
+In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The five free-start (FS) cases use distinct initial chaining values and distinct message blocks. All nine cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
 
 | Local ID / archive | Construction | Rounds | Conditions | Measured time |
 | :--- | :--- | ---: | :--- | :--- |
@@ -85,6 +85,8 @@ In the four fixed-IV cases, the chaining values differ after the first block and
 | `1D-3` / `#94` | AES-128-DM | 6 | FS, one CPU core | 92.44 μs per fresh run on average, 0.954 μs per collision amortized |
 | `1D-4` / `#95` | AES-128-DM | 7 | FS, 728 CPU cores across 13 nodes | 9,485.5 s of elapsed search time |
 | `1D-5` / `#96` | AES-192-DM | 7 | FS, one CPU core | 0.439 μs from a cold start, 0.367 μs per collision amortized |
+| `1D-6` / `#97` | AES-192-DM | 8 | FS, 1 or 12 CPU cores | About 19.2 ms per collision on one core or 1.97 ms on 12 cores |
+| `1D-7` / `#98` | AES-192-DM | 9 | FS, about 1,800 CPU cores | 17 min 44 s of search time |
 
 The pairs in `1D-3` and `1D-4` also satisfy the AES-128-MMO free-start conditions. Each pair counts once.
 

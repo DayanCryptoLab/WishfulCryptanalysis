@@ -6,7 +6,7 @@ const dmCases = {
     { id: "1A-2", rounds: 4, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "1.77 ms", publicId: true },
     { id: "1A-3", rounds: 5, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "0.625 s", publicId: true },
     { id: "1A-4", rounds: 5, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "28.23 s", publicId: true },
-    { id: "1A-5", rounds: 6, en: "Shared IV · M5 Pro", zh: "共享 IV · M5 Pro", time: "308 s", publicId: true },
+    { id: "1A-5", rounds: 6, en: "Shared IV", zh: "共享 IV", time: "308 s", publicId: true },
   ],
   "1A-192": [
     { id: "1A-6", rounds: 7, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "31 ms" },
@@ -21,8 +21,8 @@ const dmCases = {
     { id: "1A-13", rounds: 9, en: "Shared IV · Windows, 32 threads", zh: "共享 IV · Windows，32 线程", time: "0.77 s" },
     {
       id: "1A-14", rounds: 10, time: "0.0862 s",
-      en: "Shared IV · Windows, i9-13900KF, 32 threads",
-      zh: "共享 IV · Windows，i9-13900KF，32 线程",
+      en: "Shared IV · Windows, 32 threads",
+      zh: "共享 IV · Windows，32 线程",
     },
     {
       id: "1A-15", rounds: 10,
@@ -41,8 +41,8 @@ const dmCases = {
   ],
   "1B-128": [
     { id: "1B-1", rounds: 2, en: "ZERO-IV · published baseline", zh: "ZERO-IV · 已发表基线", time: null, publicId: true },
-    { id: "1B-2", rounds: 3, en: "ZERO-IV. Single block on M5 Pro.", zh: "ZERO-IV。M5 Pro 上的单分组实验。", time: "0.64 ms", publicId: true },
-    { id: "1B-3", rounds: 3, en: "AES-CRUNCHY-v1. Single block on M5 Pro.", zh: "AES-CRUNCHY-v1。M5 Pro 上的单分组实验。", time: "2.65 ms", publicId: true },
+    { id: "1B-2", rounds: 3, en: "ZERO-IV. Single block.", zh: "ZERO-IV。单分组实验。", time: "0.64 ms", publicId: true },
+    { id: "1B-3", rounds: 3, en: "AES-CRUNCHY-v1. Single block.", zh: "AES-CRUNCHY-v1。单分组实验。", time: "2.65 ms", publicId: true },
     { id: "1B-3a", rounds: 4, en: "ZERO-IV. Single block on RTX 4070 SUPER.", zh: "ZERO-IV。RTX 4070 SUPER 上的单分组实验。", time: null },
     { id: "1B-3b", rounds: 4, en: "AES-CRUNCHY-v1. Single block on H20.", zh: "AES-CRUNCHY-v1。H20 上的单分组实验。", time: null },
   ],
@@ -59,8 +59,8 @@ const dmCases = {
     { id: "1B-9", rounds: 7, en: "ZERO-IV. Single block on H20.", zh: "ZERO-IV。H20 上的单分组实验。", time: "257.66 s" },
   ],
   "1C-128": [
-    { id: "1C-1", rounds: 4, en: "ZERO-IV · two blocks · M5 Pro", zh: "ZERO-IV · 双分组 · M5 Pro", time: "589.784 s", publicId: true },
-    { id: "1C-2", rounds: 4, en: "AES-CRUNCHY-v1 · two blocks · M5 Pro", zh: "AES-CRUNCHY-v1 · 双分组 · M5 Pro", time: "157.012 s", publicId: true },
+    { id: "1C-1", rounds: 4, en: "ZERO-IV · two blocks", zh: "ZERO-IV · 双分组", time: "589.784 s", publicId: true },
+    { id: "1C-2", rounds: 4, en: "AES-CRUNCHY-v1 · two blocks", zh: "AES-CRUNCHY-v1 · 双分组", time: "157.012 s", publicId: true },
   ],
   "1C-192": [
     {
@@ -129,6 +129,20 @@ const dmCases = {
       zh: "单分组自由起始，初始链接值和消息均互异 · 单 CPU 核心 · 归档 #96",
       time: "0.439 μs (cold start), 0.367 μs per collision (amortized)",
       timeZh: "0.439 微秒（冷启动），每次碰撞 0.367 微秒（摊销）",
+    },
+    {
+      id: "1D-6", rounds: 8,
+      en: "Single-block free-start with distinct starting chaining values and messages · archive #97",
+      zh: "单分组自由起始，初始链接值和消息均互异 · 归档 #97",
+      time: "About 19.2 ms per collision on 1 CPU core or 1.97 ms on 12 CPU cores",
+      timeZh: "每次碰撞用时约 19.2 毫秒（单核）或 1.97 毫秒（12 个 CPU 核心）",
+    },
+    {
+      id: "1D-7", rounds: 9,
+      en: "Single-block free-start with distinct starting chaining values and messages · about 1,800 CPU cores · archive #98",
+      zh: "单分组自由起始，初始链接值和消息均互异 · 约 1,800 个 CPU 核心 · 归档 #98",
+      time: "17 min 44 s of search time",
+      timeZh: "搜索用时 17 分 44 秒",
     },
   ],
   "1D-256": [

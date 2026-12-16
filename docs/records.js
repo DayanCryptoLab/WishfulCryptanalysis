@@ -191,9 +191,9 @@ const englishLeaderboardRecords = [
     detail: "Single block with distinct starting chaining values and distinct messages",
     prior: null,
     project: {
-      rounds: 7,
-      detail: "The 7-round experiment took 0.439 μs from a cold start and 0.367 μs per collision amortized, on one CPU core.",
-      localWitnesses: "1D-5",
+      rounds: 9,
+      detail: "The 9-round search took 17 min 44 s on about 1,800 CPU cores. At 8 rounds, each collision took about 19.2 ms on one core or 1.97 ms on 12 cores.",
+      localWitnesses: "1D-7, 1D-6, 1D-5",
     },
   },
   {
@@ -305,7 +305,7 @@ const englishLeaderboardRecords = [
     },
     project: {
       rounds: 6,
-      detail: "Reported full-key recovery used 2³³ of the 2³⁴ allowed chosen plaintexts and took 300.44–301.17 s on an i9-13900KF with RTX 4080. The verifier checks the recorded result against archived samples. The 5-round runs used 3,211,264 queries and took 0.73–0.76 s (M5 Pro) or 1.49–1.57 s (i9-13900KF).",
+      detail: "Reported full-key recovery used 2³³ of the 2³⁴ allowed chosen plaintexts and took 300.44–301.17 s using a CPU and an RTX 4080 GPU. The verifier checks the recorded result against archived samples. The 5-round runs used 3,211,264 queries and took 0.73–0.76 s (system A) or 1.49–1.57 s (system B).",
       localWitnesses: "3A-6r, 3A-5, 3A-6",
     },
   },
@@ -326,7 +326,7 @@ const englishLeaderboardRecords = [
     },
     project: {
       rounds: 4,
-      detail: "Reported full-key recovery within the 16-query limit, using nonadaptive chosen plaintexts. With 5: 7.12 s on M5 Pro and 9.32 s on i9-13900KF. With 6: 6.50 s and 8.07–8.18 s, respectively. The verifier checks recorded results against samples.",
+      detail: "Reported full-key recovery within the 16-query limit, using nonadaptive chosen plaintexts. With 5 queries, system A took 7.12 s and system B took 9.32 s. With 6 queries, they took 6.50 s and 8.07–8.18 s, respectively. The verifier checks recorded results against samples.",
       localWitnesses: "3B-4, 3B-5",
     },
   },
@@ -340,7 +340,7 @@ const englishLeaderboardRecords = [
     prior: null,
     project: {
       rounds: 7,
-      detail: "The winning batch took 9.172 s on an M5 Pro, from the same run as MMO case 2A-2.",
+      detail: "The winning batch took 9.172 s and also produced MMO case 2A-2.",
       localWitnesses: "4A-2",
     },
   },
@@ -352,7 +352,7 @@ const englishLeaderboardRecords = [
     variant: "AES-192-MP",
     detail: "Freely chosen shared chaining value",
     prior: null,
-    project: { rounds: 7, detail: "52.595 s on Windows (i9-13900KF, 32 threads).", localWitnesses: "4A-3" },
+    project: { rounds: 7, detail: "52.595 s on Windows (32 threads).", localWitnesses: "4A-3" },
   },
   {
     id: "4A-sfs-256",
@@ -362,7 +362,7 @@ const englishLeaderboardRecords = [
     variant: "AES-256-MP",
     detail: "Freely chosen shared chaining value",
     prior: null,
-    project: { rounds: 7, detail: "10.439 s on Windows (i9-13900KF, 32 threads).", localWitnesses: "4A-4" },
+    project: { rounds: 7, detail: "10.439 s on Windows (32 threads).", localWitnesses: "4A-4" },
   },
   {
     id: "4A-fs-128",
@@ -382,7 +382,7 @@ const englishLeaderboardRecords = [
     variant: "AES-192-MP",
     detail: "Distinct starting chaining values",
     prior: null,
-    project: { rounds: 7, detail: "0.095 s on Windows (i9-13900KF, 32 threads).", localWitnesses: "4A-7" },
+    project: { rounds: 7, detail: "0.095 s on Windows (32 threads).", localWitnesses: "4A-7" },
   },
   {
     id: "4A-fs-256",
@@ -394,7 +394,7 @@ const englishLeaderboardRecords = [
     prior: null,
     project: {
       rounds: 9,
-      detail: "0.576 s at 9 rounds and under 1 ms at 7 rounds on Windows (i9-13900KF, 32 threads).",
+      detail: "0.576 s at 9 rounds and under 1 ms at 7 rounds on Windows (32 threads).",
       localWitnesses: "4A-9, 4A-8",
     },
   },

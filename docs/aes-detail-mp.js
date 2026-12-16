@@ -8,24 +8,24 @@ const mpCases = {
     },
     {
       id: "4A-2", rounds: 7,
-      en: "Shared starting chaining value. The winning batch on an M5 Pro also produced MMO case 2A-2.",
-      zh: "相同初始链接值。M5 Pro 上的命中批次与 MMO 用例 2A-2 共用。",
+      en: "Shared starting chaining value. The winning batch also produced MMO case 2A-2.",
+      zh: "相同初始链接值。同一批次也得到 MMO 用例 2A-2。",
       time: "9.172 s", timeZh: "9.172 秒",
     },
   ],
   "4A-sfs-192": [
     {
       id: "4A-3", rounds: 7,
-      en: "Shared starting chaining value. Windows with an i9-13900KF and 32 threads.",
-      zh: "相同初始链接值。Windows，i9-13900KF，32 线程。",
+      en: "Shared starting chaining value. Windows, 32 threads.",
+      zh: "相同初始链接值。Windows，32 线程。",
       time: "52.595 s", timeZh: "52.595 秒",
     },
   ],
   "4A-sfs-256": [
     {
       id: "4A-4", rounds: 7,
-      en: "Shared starting chaining value. Windows with an i9-13900KF and 32 threads.",
-      zh: "相同初始链接值。Windows，i9-13900KF，32 线程。",
+      en: "Shared starting chaining value. Windows, 32 threads.",
+      zh: "相同初始链接值。Windows，32 线程。",
       time: "10.439 s", timeZh: "10.439 秒",
     },
   ],
@@ -36,22 +36,22 @@ const mpCases = {
   "4A-fs-192": [
     {
       id: "4A-7", rounds: 7,
-      en: "Distinct starting chaining values. Windows with an i9-13900KF and 32 threads.",
-      zh: "初始链接值不同。Windows，i9-13900KF，32 线程。",
+      en: "Distinct starting chaining values. Windows, 32 threads.",
+      zh: "初始链接值不同。Windows，32 线程。",
       time: "0.095 s", timeZh: "0.095 秒",
     },
   ],
   "4A-fs-256": [
     {
       id: "4A-8", rounds: 7,
-      en: "Distinct starting chaining values. Windows with an i9-13900KF and 32 threads.",
-      zh: "初始链接值不同。Windows，i9-13900KF，32 线程。",
+      en: "Distinct starting chaining values. Windows, 32 threads.",
+      zh: "初始链接值不同。Windows，32 线程。",
       time: "< 1 ms", timeZh: "< 1 毫秒",
     },
     {
       id: "4A-9", rounds: 9,
-      en: "Distinct starting chaining values. Windows with an i9-13900KF and 32 threads.",
-      zh: "初始链接值不同。Windows，i9-13900KF，32 线程。",
+      en: "Distinct starting chaining values. Windows, 32 threads.",
+      zh: "初始链接值不同。Windows，32 线程。",
       time: "0.576 s", timeZh: "0.576 秒",
     },
   ],
