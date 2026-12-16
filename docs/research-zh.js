@@ -10,7 +10,7 @@ const researchAuthors = {
 };
 
 translatePage({
-  description: "许愿式密码分析研究报告及降轮 Keccak 和 AES 的最新实测结果。",
+  description: "许愿式密码分析研究报告及 Keccak、AES 和 RIPEMD 的实测结果。",
   pageTitle: "许愿式密码分析 · 研究与实证结果",
   skip: "跳到正文",
   project: "许愿式密码分析",
@@ -34,14 +34,15 @@ translatePage({
   resultEntries: "实证结果条目",
   witnesses: "与论文一同归档的见证",
   keccakResults: "Keccak 实证结果",
-  aesTracks: "AES 榜单条目",
+  aesTracks: "AES 赛道",
+  ripemdResults: "RIPEMD 实证结果",
   research: "研究方法",
   methodTitle: "从研究结论到可核验的见证",
   methodIntro: "许愿式密码分析研究基础模型如何参与密码学研究。报告将智能体主导的探索与独立验证结合，以降轮 Keccak 和 AES-128 哈希挑战考察哪些结果可以直接核验。",
   methodEvidence: "每项研究预先锁定目标参数与可用算力。碰撞对或原像等实证见证，可由独立校验器在给定实例上核验。",
   methodLink: "阅读论文的方法论",
   tableLink: "查看论文表 3",
-  resultsIntro: "Keccak 结果来自论文。AES 结果同步自当前榜单，展示各赛道和 AES 变体所列的最高轮数。选择一项结果可查看实验条件和出处。",
+  resultsIntro: "Keccak 结果来自论文，AES 榜单展示各赛道和 AES 变体已报告的最高轮数。选择一条 RIPEMD 记录即可查看两条消息及其共同输出。",
   filter: "按密码原语筛选结果",
   allResults: "全部结果",
   tableLabel: "当前实测结果",

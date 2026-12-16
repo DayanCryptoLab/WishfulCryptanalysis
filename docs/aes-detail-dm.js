@@ -62,6 +62,22 @@ const dmCases = {
     { id: "1C-1", rounds: 4, en: "ZERO-IV · two blocks · M5 Pro", zh: "ZERO-IV · 双分组 · M5 Pro", time: "589.784 s", publicId: true },
     { id: "1C-2", rounds: 4, en: "AES-CRUNCHY-v1 · two blocks · M5 Pro", zh: "AES-CRUNCHY-v1 · 双分组 · M5 Pro", time: "157.012 s", publicId: true },
   ],
+  "1C-192": [
+    {
+      id: "1C-15", rounds: 6,
+      en: "ZERO-IV · two blocks with distinct first-block chaining values · archive #90",
+      zh: "ZERO-IV · 双分组，首分组链接值互异 · 归档 #90",
+      time: "1163.1 s (first block), 326.45 s (second block)",
+      timeZh: "1163.1 秒（首分组），326.45 秒（第二分组）",
+    },
+    {
+      id: "1C-16", rounds: 6,
+      en: "AES-CRUNCHY-v1 · two blocks with distinct first-block chaining values · archive #91",
+      zh: "AES-CRUNCHY-v1 · 双分组，首分组链接值互异 · 归档 #91",
+      time: "539.6 s (first block), 360.45 s (second block)",
+      timeZh: "539.6 秒（首分组），360.45 秒（第二分组）",
+    },
+  ],
   "1C-256": [
     { id: "1C-3", rounds: 5, en: "AES-CRUNCHY-v1 · two blocks", zh: "AES-CRUNCHY-v1 · 双分组", time: null },
     { id: "1C-4", rounds: 5, en: "ZERO-IV · two blocks", zh: "ZERO-IV · 双分组", time: null },
@@ -75,6 +91,45 @@ const dmCases = {
     { id: "1C-12", rounds: 9, en: "ZERO-IV · Windows, 32 threads", zh: "ZERO-IV · Windows，32 线程", time: "496.64 s" },
     { id: "1C-13", rounds: 10, en: "AES-CRUNCHY-v1 · Windows, 32 threads", zh: "AES-CRUNCHY-v1 · Windows，32 线程", time: "559.88 s" },
     { id: "1C-14", rounds: 10, en: "ZERO-IV · Windows, 32 threads", zh: "ZERO-IV · Windows，32 线程", time: "90.98 s" },
+    {
+      id: "1C-17", rounds: 11,
+      en: "ZERO-IV · two blocks with distinct first-block chaining values · archive #92",
+      zh: "ZERO-IV · 双分组，首分组链接值互异 · 归档 #92",
+      time: "About 8.1 min total (451.56 s first block, 34.02 s second block)",
+      timeZh: "总计约 8.1 分钟（首分组 451.56 秒，第二分组 34.02 秒）",
+    },
+    {
+      id: "1C-18", rounds: 11,
+      en: "AES-CRUNCHY-v1 · two blocks with distinct first-block chaining values · archive #93",
+      zh: "AES-CRUNCHY-v1 · 双分组，首分组链接值互异 · 归档 #93",
+      time: "About 20.3 min total (1213.35 s first block, 4.29 s second block)",
+      timeZh: "总计约 20.3 分钟（首分组 1213.35 秒，第二分组 4.29 秒）",
+    },
+  ],
+  "1D-128": [
+    {
+      id: "1D-3", rounds: 6,
+      en: "Single-block free-start with distinct starting chaining values and messages · one CPU core · archive #94. The same witness also satisfies AES-128-MMO free-start.",
+      zh: "单分组自由起始，初始链接值和消息均互异 · 单 CPU 核心 · 归档 #94。同一见证也满足 AES-128-MMO 自由起始条件。",
+      time: "0.954 μs per collision (amortized), 92.44 μs (mean fresh run)",
+      timeZh: "每次碰撞 0.954 微秒（摊销），92.44 微秒（从头运行的平均耗时）",
+    },
+    {
+      id: "1D-4", rounds: 7,
+      en: "Single-block free-start with distinct starting chaining values and messages · 13 nodes, 728 CPU cores · archive #95. The same witness also satisfies AES-128-MMO free-start.",
+      zh: "单分组自由起始，初始链接值和消息均互异 · 13 个节点、728 个 CPU 核心 · 归档 #95。同一见证也满足 AES-128-MMO 自由起始条件。",
+      time: "9,485.5 s (search wall clock)",
+      timeZh: "9,485.5 秒（搜索墙钟耗时）",
+    },
+  ],
+  "1D-192": [
+    {
+      id: "1D-5", rounds: 7,
+      en: "Single-block free-start with distinct starting chaining values and messages · one CPU core · archive #96",
+      zh: "单分组自由起始，初始链接值和消息均互异 · 单 CPU 核心 · 归档 #96",
+      time: "0.439 μs (cold start), 0.367 μs per collision (amortized)",
+      timeZh: "0.439 微秒（冷启动），每次碰撞 0.367 微秒（摊销）",
+    },
   ],
   "1D-256": [
     {

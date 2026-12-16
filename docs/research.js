@@ -27,11 +27,21 @@ function currentResearchResults(paper, aes) {
       result: detail,
       reference: verificationIds.join(" · "),
       paper: paperById.get(paperTracks[record.id]),
-      leaderboardUrl: localizedUrl(`aes.html#record-${record.id}`, siteLanguage),
+      detailUrl: localizedUrl(`aes.html#record-${record.id}`, siteLanguage),
     };
   });
 
-  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes];
+  const ripemd = ripemdPairs.map((pair) => ({
+    id: `ripemd${pair.bits}-${pair.steps}`,
+    family: "ripemd",
+    title: `RIPEMD-${pair.bits} · ${ripemdCaseName(pair)}`,
+    instance: isChinese ? `每条消息 ${pair.message1.length / 2} 字节` : `${pair.message1.length / 2} bytes per message`,
+    scope: pair.bits === 128 ? "compression" : "hash",
+    pair,
+    detailUrl: localizedUrl(`ripemd${pair.bits}.html#record-${pair.steps}`, siteLanguage),
+  }));
+
+  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd];
 }
 
 function initializeResearchResults(results) {
@@ -40,6 +50,10 @@ function initializeResearchResults(results) {
   const body = document.getElementById("research-result-rows");
   const count = document.getElementById("result-count");
   const evidence = document.getElementById("evidence");
+  const evidenceBody = evidence.querySelector(".evidence-body");
+  const pairPanel = document.getElementById("ripemd-evidence");
+  const pairLink = document.getElementById("ripemd-record-link");
+  const keccakNote = document.getElementById("keccak-note");
   const evidenceHeading = document.getElementById("evidence-title");
   const select = document.getElementById("evidence-select");
   const filters = [...controls.querySelectorAll("button[data-family]")];
@@ -59,11 +73,15 @@ function initializeResearchResults(results) {
     standard: "标称参数",
     extended: "扩展轮窗口",
     leaderboard: "AES 榜单",
+    compression: "压缩函数",
+    hash: "减步哈希",
   } : {
     official: "Contest leaderboard",
     standard: "Nominal parameters",
     extended: "Extended round window",
     leaderboard: "AES leaderboard",
+    compression: "Compression function",
+    hash: "Reduced-step hash",
   };
   const labels = isChinese ? {
     verification: "验证编号",
@@ -96,7 +114,7 @@ function initializeResearchResults(results) {
     const row = makeRow(result);
     const link = document.createElement("a");
     link.textContent = result.title;
-    link.href = "#evidence";
+    link.href = result.pair ? result.detailUrl : "#evidence";
     link.className = "result-link";
     row.cells[0].append(link);
     link.addEventListener("click", (event) => {
@@ -109,20 +127,22 @@ function initializeResearchResults(results) {
     return { result, row, link };
   });
 
-  function showEvidence(result) {
-    selected = result;
-    select.value = result.id;
+  function showResearchDetails(result) {
     title.textContent = result.title;
     scope.textContent = scopeLabels[result.scope];
     scope.dataset.scope = result.scope;
     summary.textContent = result.result;
     instance.textContent = result.instance;
-    referenceLabel.textContent = result.leaderboardUrl ? labels.verification : labels.report;
+    referenceLabel.textContent = result.detailUrl ? labels.verification : labels.report;
     reference.textContent = result.reference;
-    artifact.href = result.leaderboardUrl ?? "assets/wishful-cryptanalysis-en.pdf#page=21";
-    artifact.textContent = result.leaderboardUrl ? labels.leaderboardLink : labels.appendixLink;
-    if (result.leaderboardUrl) artifact.removeAttribute("hreflang");
-    else artifact.hreflang = "en";
+    artifact.href = result.detailUrl ?? "assets/wishful-cryptanalysis-en.pdf#page=21";
+    if (result.detailUrl) {
+      artifact.textContent = labels.leaderboardLink;
+      artifact.removeAttribute("hreflang");
+    } else {
+      artifact.textContent = labels.appendixLink;
+      artifact.hreflang = "en";
+    }
     paperRow.hidden = !result.paper;
     if (result.paper) {
       const { rounds, reference } = result.paper;
@@ -130,6 +150,20 @@ function initializeResearchResults(results) {
     }
     timeRow.hidden = !result.timing;
     time.textContent = result.timing ?? "";
+  }
+
+  function showEvidence(result) {
+    selected = result;
+    select.value = result.id;
+    evidenceBody.hidden = Boolean(result.pair);
+    pairPanel.hidden = !result.pair;
+    if (result.pair) {
+      pairLink.href = result.detailUrl;
+      pairLink.textContent = result.title;
+      renderRipemdValues(pairPanel.querySelector("dl"), result.pair);
+    } else {
+      showResearchDetails(result);
+    }
 
     for (const entry of rows) {
       const current = entry.result === result;
@@ -140,6 +174,7 @@ function initializeResearchResults(results) {
   }
 
   function filterResults(family) {
+    keccakNote.hidden = family !== "all" && family !== "keccak";
     const visible = rows.filter(({ row, result }) => {
       row.hidden = family !== "all" && result.family !== family;
       return !row.hidden;
@@ -162,14 +197,25 @@ function initializeResearchResults(results) {
     if (result) showEvidence(result);
   });
   for (const button of filters) {
-    button.addEventListener("click", () => filterResults(button.dataset.family));
+    button.addEventListener("click", () => {
+      const family = button.dataset.family;
+      const url = new URL(location.href);
+      if (family === "all") url.searchParams.delete("family");
+      else url.searchParams.set("family", family);
+      history.replaceState(null, "", url);
+      updateLanguageLinks();
+      filterResults(family);
+    });
   }
 
   body.replaceChildren(...rows.map(({ row }) => row));
   document.getElementById("practical-total").textContent = rows.length;
-  document.getElementById("keccak-total").textContent = rows.filter(({ result }) => result.family === "keccak").length;
-  document.getElementById("aes-total").textContent = rows.filter(({ result }) => result.family === "aes").length;
-  filterResults("all");
+  for (const family of ["keccak", "aes", "ripemd"]) {
+    document.getElementById(`${family}-total`).textContent = rows.filter(({ result }) => result.family === family).length;
+  }
+  const requestedFamily = new URLSearchParams(location.search).get("family");
+  const initialFamily = ["ripemd128", "ripemd160"].includes(requestedFamily) ? "ripemd" : requestedFamily;
+  filterResults(filters.some((button) => button.dataset.family === initialFamily) ? initialFamily : "all");
   controls.hidden = false;
   table.hidden = false;
 }
