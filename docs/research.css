@@ -226,7 +226,7 @@ a:hover { color: var(--green-dark); }
 
 .highlights {
   display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1.35fr repeat(4, 1fr);
   border-top: 1px solid #d3d4c7;
 }
 
@@ -235,7 +235,7 @@ a:hover { color: var(--green-dark); }
   flex-direction: column-reverse;
   justify-content: flex-end;
   min-height: 6.4rem;
-  padding: 1rem clamp(0.8rem, 2.5vw, 1.7rem);
+  padding: 1rem clamp(0.8rem, 1.75vw, 1.4rem);
   border-left: 1px solid #d3d4c7;
 }
 
@@ -506,6 +506,10 @@ a:hover { color: var(--green-dark); }
 @media (max-width: 60rem) {
   .hero h1 { font-size: clamp(2.7rem, 5.9vw, 4rem); }
   .title-break { display: none; }
+  .highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .highlights > div { min-height: 5.5rem; padding-inline: 0.6rem; }
+  .highlights > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .highlights > div:nth-child(n + 4) { border-top: 1px solid #d3d4c7; }
   .results-table :is(th, td) { padding: 0.6rem; }
   .result-metric .cost { display: block; margin-left: 0; }
 }
@@ -521,11 +525,6 @@ a:hover { color: var(--green-dark); }
   .hero h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); }
   [lang="zh-Hans"] .hero h1 { font-size: clamp(2.2rem, 7.2vw, 3.55rem); }
   [lang="zh-Hans"] .hero .title-break { display: initial; }
-  .highlights { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .highlights > div { grid-column: span 2; min-height: 5.5rem; padding-inline: 0.6rem; }
-  .highlights > div:nth-child(-n + 2) { grid-column: span 3; }
-  .highlights > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .highlights > div:nth-child(n + 3) { border-top: 1px solid #d3d4c7; }
   .evidence-body { grid-template-columns: minmax(0, 1fr); }
   .citation { gap: 0.65rem; }
   .results-table, .results-table tbody { display: block; }
@@ -549,6 +548,11 @@ a:hover { color: var(--green-dark); }
 }
 
 @media (max-width: 35rem) {
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .highlights > div:nth-child(4) { padding-left: 0.6rem; border-left: 1px solid #d3d4c7; }
+  .highlights > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .highlights > div:nth-child(3) { border-top: 1px solid #d3d4c7; }
+  .filters button { padding-inline: 0.5rem; font-size: 0.84rem; }
   .source-list > div { grid-template-columns: 1fr; }
   .footer-inner { flex-wrap: wrap; gap: 0.4rem 1rem; }
 }

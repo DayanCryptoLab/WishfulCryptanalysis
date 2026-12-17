@@ -73,6 +73,11 @@ const resultHistory = (() => {
     title: "Practical Collision Attack on 45-step RIPEMD-160",
     url: "https://eprint.iacr.org/2026/3312",
   };
+  const yuan = {
+    author: "Yuan" + others, venue: "ePrint 2026/2700",
+    title: "Practical Collision Attacks on 22- and 23-Step SM3 (Preliminary Version)",
+    url: "https://eprint.iacr.org/2026/2700",
+  };
 
   const prior = (rounds, cost, source, note = "") => ({ rounds, cost, source, note });
   const qiao800 = prior(5, tr("2^35 search", "搜索量 2^35"), qiao, tr("Unequal lengths", "消息不等长"));
@@ -81,6 +86,7 @@ const resultHistory = (() => {
   const mmo = prior(6, "2^24", dong);
   const hash42 = prior(42, "2^47.4", lu42);
   const hash45 = prior(45, tr("Cost unreported", "复杂度未报告"), lu45);
+  const sm3Sfs = prior(24, tr("≈20 min", "约 20 分钟"), yuan);
   const sameDay = { ...hash45, note: tr("Published the same day · 2026-12-13", "同日公开 · 2026-12-13") };
   const windowNote = tr("No matching window", "无同窗口对照");
   // A 'by' date is an upper bound from verification or archiving. All dates
@@ -168,5 +174,8 @@ const resultHistory = (() => {
     "ripemd160-50": { date: "2026-12-15", prior: hash45 },
     "ripemd160-48": { date: "2026-12-13", prior: hash42, related: sameDay },
     "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
+    "sm3-sfs-29": { date: "2026-12-16", by: true, prior: sm3Sfs },
+    "sm3-sfs-28": { date: "2026-12-16", by: true, prior: sm3Sfs },
+    "sm3-sfs-25": { date: "2026-12-13", by: true, cost: "≈2^27.5", prior: sm3Sfs },
   };
 })();
