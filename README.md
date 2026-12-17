@@ -213,13 +213,15 @@ b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2
 
 The [SM3 results](https://dayancryptolab.github.io/WishfulCryptanalysis/?family=sm3#results) cover semi-free-start (SFS) collisions in the reduced-round SM3 compression function. Each pair consists of two distinct messages with the same chosen initial value.
 
-| Rounds | Message pairs | Verified or archived (Pacific time) | Verification |
+| Rounds | Message pairs | GitHub upload (UTC) | Verification |
 | :--- | ---: | :--- | :--- |
-| **29** | 1 | 2026-12-16 | Marked as verified in the experiment record |
-| **28** | 4 | 2026-12-16 | Checked with two independent implementations |
-| **25** | 3 | 2026-12-13 | Independently verified |
+| **29** | 1 | [2026-12-17 16:37:38][sm3-upload] | Marked as verified in the experiment record |
+| **28** | 4 | [2026-12-17 16:37:38][sm3-upload] | Checked with two independent implementations |
+| **25** | 3 | [2026-12-17 16:37:38][sm3-upload] | Independently verified |
 
 For **25 rounds**, the median time per collision was **5.22 seconds** across 29 runs on one CPU core. This corresponds to approximately 2<sup>27.5</sup> calls to the 25-round compression function. The 28- and 29-round records do not report runtimes or cost estimates.
+
+[sm3-upload]: https://github.com/DayanCryptoLab/WishfulCryptanalysis/commit/d1b5e7938d740f634c4f030b55079f81495a75f2
 
 ## Verify the results
 

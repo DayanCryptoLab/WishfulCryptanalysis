@@ -222,7 +222,7 @@ function initializeResearchResults(allResults) {
 
   function makeRow(result, link) {
     const history = resultHistory[result.id] ?? {};
-    const { prior, date, by } = history;
+    const { prior } = history;
     const steps = Boolean(result.pair);
     const row = document.createElement("tr");
     row.dataset.resultId = result.id;
@@ -236,17 +236,6 @@ function initializeResearchResults(allResults) {
     link.append(track);
     heading.append(link);
 
-    const obtained = document.createElement("td");
-    obtained.className = "result-date";
-    if (date) {
-      const day = document.createElement("time");
-      day.dateTime = date;
-      day.textContent = date;
-      if (by) day.title = isChinese ? "核验或归档日期" : "Verification or archive date";
-      obtained.append(day);
-    } else {
-      obtained.textContent = "—";
-    }
     const cost = steps ? result.pair.workLog2.map(n => `2^${n}`).join("–") : history.cost;
     const ours = metricCell(isChinese ? "本组实测" : "Our result", result.rounds, steps, cost, history.note);
     const previous = metricCell(isChinese ? "此前纪录" : "Prior record",
@@ -254,7 +243,7 @@ function initializeResearchResults(allResults) {
     const source = document.createElement("td");
     source.className = "result-source";
     source.append(prior ? citation(prior.source) : "—");
-    row.append(heading, obtained, uploadCell(result), ours, previous, source);
+    row.append(heading, uploadCell(result), ours, previous, source);
     return row;
   }
 
