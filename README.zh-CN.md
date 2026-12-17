@@ -53,15 +53,6 @@
 | **2A · 半自由起始** | AES-128-MMO | **6 轮**，有具体碰撞对。[Dong、Guo、Li 和 Pham，CRYPTO 2022][dglp] | **7 轮**，9.172 秒（`2A-2`）。6 轮耗时 1.55 秒（`2A-1`） |
 | **2B · 固定 IV** | AES-128-MMO | — | 使用 `AES-CRUNCHY-v1` 达到 **6 轮**（`2B-4`，分布式运行中找到结果的任务耗时 99.62 秒）。**5 轮**分别耗时 0.052 秒（`AES-CRUNCHY-v1`，`2B-2`）和 23.518 秒（`ZERO-IV`，`2B-3`） |
 
-### 单密钥恢复
-
-两个 AES-128 赛道均要求在查询预算内通过选择明文恢复完整密钥。完整轮密钥可确定 AES-128 主密钥。下表为文献基线。
-
-| 挑战 | 查询预算 | 既有实证结果 |
-| :--- | :--- | :--- |
-| **3A · 实用数据量** | 最多 2³⁴ 个选择明文 | **6 轮**，使用 3 × 2³² 次查询恢复完整密钥，在 6 台四核电脑上平均耗时 11.5 天。[Aldà、Aragona、Nicolodi 和 Sala，表 2][alda] |
-| **3B · 超低数据量** | 最多 16 个选择明文 | **3 轮**，使用 4 个选择明文恢复完整的末轮轮密钥，文献报告在笔记本电脑上几乎瞬间完成。[Grassi 和 Schofnegger，INDOCRYPT 2020][grassi] |
-
 ## Keccak 挑战
 
 状态宽度为 `b`，容量为 160 比特，速率为 `r = b − 160`。`start` 是从零开始计数的首轮索引。官方竞赛采用 160 比特碰撞摘要和 80 比特原像目标。[Keccak 团队的规则和结果][keccak]
@@ -167,8 +158,6 @@ C++ 核验程序使用 KeccakTools 提交 `3473478`，保留其 CC0 声明，并
 [taiyama]: https://eprint.iacr.org/2024/1508
 [taiyama-vector]: https://cic.iacr.org/p/3/3/42/pdf#page=39
 [dglp]: https://eprint.iacr.org/2022/731
-[alda]: https://eprint.iacr.org/2014/216
-[grassi]: https://eprint.iacr.org/2019/772.pdf#page=15
 [keccak]: https://keccak.team/crunchy_contest.html
 [k-c200]: https://keccak.team/crunchy_mails/coll-r2-w200-20230104.txt
 [k-c400]: https://keccak.team/crunchy_mails/coll-r5-w400-20261031.txt

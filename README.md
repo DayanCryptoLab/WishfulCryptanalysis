@@ -84,15 +84,6 @@ Based on benchmark timings, the estimated time complexity is 2<sup>16.90</sup> e
 
 The pairs in `1D-3` and `1D-4` also satisfy the AES-128-MMO free-start conditions. Each pair counts once.
 
-### Single-key recovery
-
-Both AES-128 tracks require recovery of the full key from chosen plaintexts within the query budget. A complete round key determines the AES-128 master key. The entries below are literature baselines.
-
-| Challenge | Query budget | Previous practical result |
-| :--- | :--- | :--- |
-| **3A · Practical data** | Up to 2³⁴ chosen plaintexts | **6 rounds**, full-key recovery with 3 × 2³² queries, averaging 11.5 days on six quad-core PCs. [Aldà, Aragona, Nicolodi & Sala, Table 2][alda] |
-| **3B · Ultra-low data** | Up to 16 chosen plaintexts | **3 rounds**, full final-round key recovered with 4 chosen plaintexts, reported as nearly instant on a laptop. [Grassi & Schofnegger, INDOCRYPT 2020][grassi] |
-
 ## Keccak challenges
 
 State width is `b`, capacity is 160 bits, rate is `r = b − 160`, and `start` is the zero-based index of the first round. The official contest uses a 160-bit collision digest and an 80-bit preimage target. [Keccak Team rules and results][keccak]
@@ -277,8 +268,6 @@ Cite the paper using the BibTeX entry from [IACR ePrint 2026/2965](https://eprin
 [taiyama]: https://eprint.iacr.org/2024/1508
 [taiyama-vector]: https://cic.iacr.org/p/3/3/42/pdf#page=39
 [dglp]: https://eprint.iacr.org/2022/731
-[alda]: https://eprint.iacr.org/2014/216
-[grassi]: https://eprint.iacr.org/2019/772.pdf#page=15
 [keccak]: https://keccak.team/crunchy_contest.html
 [k-c200]: https://keccak.team/crunchy_mails/coll-r2-w200-20230104.txt
 [k-c400]: https://keccak.team/crunchy_mails/coll-r5-w400-20261031.txt
