@@ -12,7 +12,7 @@ const ripemdPairs = [
   {
     bits: 160,
     steps: 50,
-    workLog2: null,
+    workLog2: [38.66, 39.07],
     message1:
       "b3ed502db2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2a250ac8b6d902db6592830727fe5ece84f346455a92ea9cd" +
       "5f42029a8dc748d3a54207349733741700971fe1582dee3a19df0dc0ed8d7668070bd52324804ea0cb126452069d0d1bfa1a5821769f585cb55014f91a91df4a" +
@@ -95,17 +95,16 @@ function renderRipemdValues(list, pair) {
   const workLabel = document.createElement("dt");
   workLabel.textContent = isChinese ? "估算时间复杂度" : "Estimated time complexity";
   const work = document.createElement("dd");
-  if (pair.workLog2) {
-    const [low, high] = pair.workLog2.map(exponent => {
-      const sup = document.createElement("sup");
-      sup.textContent = exponent;
-      return sup;
-    });
-    work.append("2", low, "–2", high, isChinese
-      ? ` 次等效 ${pair.steps} 步压缩函数调用`
-      : ` equivalent ${pair.steps}-step compression function calls`);
-  } else {
-    work.textContent = isChinese ? "暂未报告（7 个分组）" : "Not reported for the 7-block pair";
+  const [low, high] = pair.workLog2.map(exponent => {
+    const sup = document.createElement("sup");
+    sup.textContent = exponent;
+    return sup;
+  });
+  work.append("2", low, "–2", high, isChinese
+    ? ` 次等效 ${pair.steps} 步压缩函数调用`
+    : ` equivalent ${pair.steps}-step compression function calls`);
+  if (pair.steps === 50) {
+    work.append(isChinese ? "（7 个分组，工程估算）" : " (7 blocks, engineering estimate)");
   }
   list.replaceChildren(workLabel, work);
   for (const [label, hex] of fields) {

@@ -21,6 +21,12 @@ function currentResearchResults(paper, aes) {
     return {
       id: `aes-${record.id}`,
       family: "aes",
+      name: variant,
+      track: `${record.challenge} · ${record.label}`,
+      rounds,
+      overview: record.family !== "key"
+        && !/^AES-(192|256)-(MMO|MP)$/.test(record.variant)
+        && !(record.id === "1A-192" && rounds === 7),
       title: `${variant} · ${record.challenge} ${record.label} · ${roundLabel}`,
       instance: record.detail,
       scope: "leaderboard",
@@ -34,6 +40,11 @@ function currentResearchResults(paper, aes) {
   const ripemd = ripemdPairs.map((pair) => ({
     id: `ripemd${pair.bits}-${pair.steps}`,
     family: "ripemd",
+    name: `RIPEMD-${pair.bits}`,
+    track: pair.bits === 128
+      ? (isChinese ? "半自由起始碰撞" : "Semi-free-start collision")
+      : (isChinese ? "标准 IV 碰撞" : "Standard-IV collision"),
+    rounds: pair.steps,
     title: `RIPEMD-${pair.bits} · ${ripemdCaseName(pair)}`,
     instance: isChinese ? `每条消息 ${pair.message1.length / 2} 字节` : `${pair.message1.length / 2} bytes per message`,
     scope: pair.bits === 128 ? "compression" : "hash",
@@ -44,7 +55,8 @@ function currentResearchResults(paper, aes) {
   return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd];
 }
 
-function initializeResearchResults(results) {
+function initializeResearchResults(allResults) {
+  const results = allResults.filter(result => result.overview !== false);
   const controls = document.getElementById("results-controls");
   const table = document.getElementById("results-table");
   const body = document.getElementById("research-result-rows");
@@ -68,6 +80,7 @@ function initializeResearchResults(results) {
   const paperLink = document.getElementById("evidence-paper");
   const timeRow = document.getElementById("evidence-time-row");
   const time = document.getElementById("evidence-time");
+  const related = document.getElementById("evidence-related");
   const scopeLabels = isChinese ? {
     official: "竞赛排行榜",
     standard: "标称参数",
@@ -95,28 +108,103 @@ function initializeResearchResults(results) {
     appendixLink: "Open Appendix A in the paper",
   };
 
-  function makeRow(result) {
+  function countLabel(count, steps) {
+    if (isChinese) return `${count} ${steps ? "步" : "轮"}`;
+    return `${count} ${steps ? "steps" : "rounds"}`;
+  }
+
+  function appendCost(element, text) {
+    const parts = text.split(/2\^(\d+(?:\.\d+)?)/);
+    element.append(parts[0]);
+    for (let i = 1; i < parts.length; i += 2) {
+      const sup = document.createElement("sup");
+      sup.textContent = parts[i];
+      element.append("2", sup, parts[i + 1]);
+    }
+  }
+
+  function citation(source) {
+    const link = document.createElement("a");
+    link.className = "result-citation";
+    link.href = source.url;
+    link.title = source.title;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const venue = document.createElement("span");
+    venue.textContent = source.venue;
+    link.append(source.author, " ", venue);
+    return link;
+  }
+
+  function metricCell(label, count, steps, cost, note) {
+    const cell = document.createElement("td");
+    cell.className = "result-metric";
+    cell.dataset.label = label;
+    if (!count) {
+      cell.textContent = note || "—";
+      return cell;
+    }
+    const amount = document.createElement("strong");
+    amount.textContent = countLabel(count, steps);
+    cell.append(amount);
+    if (cost) {
+      const metric = document.createElement("span");
+      metric.className = "cost";
+      appendCost(metric, cost);
+      cell.append(metric);
+    }
+    if (note) {
+      const detail = document.createElement("small");
+      detail.textContent = note;
+      cell.append(detail);
+    }
+    return cell;
+  }
+
+  function makeRow(result, link) {
+    const history = resultHistory[result.id] ?? {};
+    const { prior, date, by } = history;
+    const steps = Boolean(result.pair);
     const row = document.createElement("tr");
     row.dataset.resultId = result.id;
-
     const heading = document.createElement("th");
     heading.scope = "row";
-    const parameters = document.createElement("td");
-    parameters.textContent = result.instance;
-    const scopeCell = document.createElement("td");
-    scopeCell.textContent = scopeLabels[result.scope];
-    row.append(heading, parameters, scopeCell);
+    const track = document.createElement("span");
+    track.className = "result-track";
+    track.textContent = history.track ?? result.track ?? "";
+    link.textContent = history.name ?? result.name ?? result.title;
+    link.setAttribute("aria-label", result.title);
+    link.append(track);
+    heading.append(link);
+
+    const obtained = document.createElement("td");
+    obtained.className = "result-date";
+    if (date) {
+      const day = document.createElement("time");
+      day.dateTime = date;
+      day.textContent = date;
+      if (by) obtained.append("≤ ");
+      obtained.append(day);
+    } else {
+      obtained.textContent = "—";
+    }
+    const cost = steps ? result.pair.workLog2.map(n => `2^${n}`).join("–") : history.cost;
+    const ours = metricCell(isChinese ? "本组实测" : "Our result", result.rounds, steps, cost, history.note);
+    const previous = metricCell(isChinese ? "此前纪录" : "Prior record",
+      prior?.rounds, steps, prior?.cost, prior?.note ?? history.missing);
+    const source = document.createElement("td");
+    source.className = "result-source";
+    source.append(prior ? citation(prior.source) : "—");
+    row.append(heading, obtained, ours, previous, source);
     return row;
   }
 
   let selected;
   const rows = results.map((result) => {
-    const row = makeRow(result);
     const link = document.createElement("a");
-    link.textContent = result.title;
     link.href = result.pair ? result.detailUrl : "#evidence";
     link.className = "result-link";
-    row.cells[0].append(link);
+    const row = makeRow(result, link);
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -152,9 +240,21 @@ function initializeResearchResults(results) {
     time.textContent = result.timing ?? "";
   }
 
+  function showRelatedWork(result) {
+    const work = resultHistory[result.id]?.related;
+    related.hidden = !work;
+    related.replaceChildren();
+    if (!work) return;
+    if (work.note) related.append(work.note, " · ");
+    related.append(countLabel(work.rounds, Boolean(result.pair)), " · ");
+    appendCost(related, work.cost);
+    related.append(" · ", citation(work.source));
+  }
+
   function showEvidence(result) {
     selected = result;
     select.value = result.id;
+    showRelatedWork(result);
     evidenceBody.hidden = Boolean(result.pair);
     pairPanel.hidden = !result.pair;
     if (result.pair) {
@@ -183,8 +283,8 @@ function initializeResearchResults(results) {
       button.setAttribute("aria-pressed", String(button.dataset.family === family));
     }
     count.textContent = isChinese
-      ? `显示 ${visible.length} 项，共 ${rows.length} 项结果`
-      : `${visible.length} of ${rows.length} results`;
+      ? `显示 ${visible.length} 项，共 ${allResults.length} 项结果`
+      : `${visible.length} of ${allResults.length} results`;
 
     select.replaceChildren(...visible.map(({ result }) => new Option(result.title, result.id)));
     evidence.hidden = visible.length === 0;
@@ -209,9 +309,9 @@ function initializeResearchResults(results) {
   }
 
   body.replaceChildren(...rows.map(({ row }) => row));
-  document.getElementById("practical-total").textContent = rows.length;
+  document.getElementById("practical-total").textContent = allResults.length;
   for (const family of ["keccak", "aes", "ripemd"]) {
-    document.getElementById(`${family}-total`).textContent = rows.filter(({ result }) => result.family === family).length;
+    document.getElementById(`${family}-total`).textContent = allResults.filter(result => result.family === family).length;
   }
   const requestedFamily = new URLSearchParams(location.search).get("family");
   const initialFamily = ["ripemd128", "ripemd160"].includes(requestedFamily) ? "ripemd" : requestedFamily;

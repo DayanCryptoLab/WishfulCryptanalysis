@@ -53,9 +53,9 @@ The chaining value serves as the AES key. The fixed-IV challenge accepts equal-l
 | **2A · SFS** | AES-128-MMO | **6 rounds**, concrete collision pair. [Dong, Guo, Li & Pham, CRYPTO 2022][dglp] | **7 rounds**, 9.172 s (`2A-2`). The 6-round run took 1.55 s (`2A-1`) |
 | **2B · Fixed IV** | AES-128-MMO | — | **6 rounds** with `AES-CRUNCHY-v1` (`2B-4`, winning task took 99.62 s in a distributed run). **5 rounds** in 0.052 s with `AES-CRUNCHY-v1` (`2B-2`) and 23.518 s with `ZERO-IV` (`2B-3`) |
 
-### December AES-256 collisions
+### December AES-256-DM collisions
 
-All 12 cases use one message block. Semi-free-start (SFS) cases use a shared initial chaining value. Free-start (FS) cases use distinct initial chaining values. The MMO cases use 256-bit initial chaining values. [English AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html?lang=en#leaderboard)
+All four cases use one message block. Semi-free-start (SFS) cases use a shared initial chaining value. Free-start (FS) cases use distinct initial chaining values. [English AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html?lang=en#leaderboard)
 
 | Local case ID | Construction | Rounds | Condition | Reported time |
 |---------------|--------------|-------:|-----------|---------------|
@@ -63,14 +63,6 @@ All 12 cases use one message block. Semi-free-start (SFS) cases use a shared ini
 | `1A-16` | AES-256-DM | 11 | SFS, freely chosen IV | 36.25 s (wall clock across 7 GPUs), 13.30 s (winning RTX 5080 task) |
 | `1D-1` | AES-256-DM | 12 | FS control | 30.734 s (wall clock), 1.06 s (winning RTX 5090 task) |
 | `1D-2` | AES-256-DM | 13 | FS control | 18.26 min (online wall clock), 30.6003 s (winning kernel) |
-| `2D-1` | AES-256-MMO | 6 | SFS, generic key | Unreported |
-| `2D-2` | AES-256-MMO | 6 | SFS, generic key | Unreported |
-| `2D-3` | AES-256-MMO | 7 | SFS, generic key | 5.24 s (CPU) |
-| `2D-4` | AES-256-MMO | 8 | SFS, weak key | 4.68 s (shared run) |
-| `2D-5` | AES-256-MMO | 8 | SFS, weak key | 4.68 s (same run) |
-| `2D-6` | AES-256-MMO | 8 | SFS, generic key | 14.15 s (1 GPU) |
-| `2D-7` | AES-256-MMO | 9 | SFS, generic key | 184.02 s (4 GPUs) |
-| `2D-FS1` | AES-256-MMO | 12 | FS | 645.87 s (4 GPUs) |
 
 ### Two-block fixed-IV and single-block free-start collisions
 

@@ -6,14 +6,15 @@
   <meta name="description" data-i18n="description" data-i18n-attr="content" content="Wishful Cryptanalysis research report and practical results on Keccak, AES, and RIPEMD.">
   <meta name="color-scheme" content="light">
   <title data-i18n="pageTitle">Wishful Cryptanalysis · Research and Results</title>
-  <link rel="stylesheet" href="research.css?v=8">
+  <link rel="stylesheet" href="research.css?v=9">
   <script src="language.js?v=6" defer></script>
-  <script src="research-zh.js?v=9" defer></script>
+  <script src="research-zh.js?v=10" defer></script>
   <script src="paper-results.js?v=2" defer></script>
   <script src="aes-zh.js?v=9" defer></script>
   <script src="records.js?v=9" defer></script>
-  <script src="ripemd.js?v=2" defer></script>
-  <script src="research.js?v=5" defer></script>
+  <script src="ripemd.js?v=3" defer></script>
+  <script src="result-history.js?v=2" defer></script>
+  <script src="research.js?v=8" defer></script>
   <script src="site.js?v=7" defer></script>
 </head>
 <body>
@@ -96,15 +97,15 @@
         <div class="section-heading results-heading">
           <h2 id="results-title" data-i18n="practicalResults">Practical results</h2>
           <div class="results-links">
-            <a class="text-link" href="aes.html#leaderboard" data-local-page data-i18n="aesFooter">AES leaderboard</a>
+            <a class="text-link" href="aes.html#leaderboard" data-local-page data-i18n="allAes">Full AES leaderboard</a>
             <a class="text-link" href="assets/wishful-cryptanalysis-en.pdf#page=13" hreflang="en" data-i18n="tableLink">Open Table 3 in the paper</a>
           </div>
         </div>
-        <p class="results-intro" data-i18n="resultsIntro">Keccak results come from the paper. AES results show the highest reported round count for each track and variant. Select a RIPEMD result to see both messages and their shared output.</p>
+        <p class="results-intro" data-i18n="resultsIntro">Select a challenge for experiment details or a citation to read the source.</p>
 
         <div id="results-controls" class="results-controls" hidden>
           <div class="filters" role="group" aria-label="Filter results by primitive" data-i18n="filter" data-i18n-attr="aria-label">
-            <button type="button" data-family="all" aria-pressed="true" data-i18n="allResults">All results</button>
+            <button type="button" data-family="all" aria-pressed="true" data-i18n="allResults">Overview</button>
             <button type="button" data-family="keccak" aria-pressed="false">Keccak</button>
             <button type="button" data-family="aes" aria-pressed="false">AES</button>
             <button type="button" data-family="ripemd" aria-pressed="false">RIPEMD</button>
@@ -112,15 +113,24 @@
           <span id="result-count" role="status"></span>
         </div>
         <div id="results-table" class="table-frame" hidden>
-          <table class="results-table" aria-label="Current practical results" data-i18n="tableLabel" data-i18n-attr="aria-label">
+          <table class="results-table" aria-label="Current practical results" aria-describedby="results-key" data-i18n="tableLabel" data-i18n-attr="aria-label">
             <thead>
-              <tr><th scope="col" data-i18n="challenge">Challenge</th><th scope="col" data-i18n="parameters">Parameters</th><th scope="col" data-i18n="scope">Scope or source</th></tr>
+              <tr>
+                <th scope="col" data-i18n="challenge">Challenge</th>
+                <th scope="col" data-i18n="resultDate">Date obtained</th>
+                <th scope="col" data-i18n="ourResult">Our result</th>
+                <th scope="col" data-i18n="priorResult">Prior record</th>
+                <th scope="col" data-i18n="source">Source</th>
+              </tr>
             </thead>
             <tbody id="research-result-rows"></tbody>
           </table>
         </div>
         <noscript><p>Enable JavaScript to filter the current results. Table 3 of the paper contains the original results.</p></noscript>
+        <p class="scope-note" id="results-key" data-i18n="resultsKey">Dates use Pacific time. ≤ means verified or archived by that date. A dash means we could not verify a comparable prior result.</p>
+        <p class="scope-note" data-i18n="costNote">We list the highest round or step count we could verify in earlier public work. Each source uses its own cost model. Timings and query counts are labeled separately.</p>
         <p class="scope-note" id="keccak-note"><strong data-i18n="roundWindows">Round windows.</strong> <span data-i18n="roundWindowNote">The three-round width-200 and five-round width-1600 Keccak preimages match the full targets within their stated extended round windows.</span></p>
+        <p class="compilation-note" data-i18n="compilationNote">We used Codex to compile this table. We will continue checking the records and filling in missing dates and references.</p>
 
         <section id="evidence" class="evidence" aria-labelledby="evidence-title" hidden>
           <div class="evidence-controls">
@@ -130,6 +140,7 @@
               <select id="evidence-select"></select>
             </label>
           </div>
+          <p id="evidence-related" hidden></p>
           <div id="ripemd-evidence" hidden>
             <h4><a class="text-link" id="ripemd-record-link"></a></h4>
             <dl class="ripemd-values"></dl>

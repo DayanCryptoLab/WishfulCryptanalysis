@@ -1,0 +1,172 @@
+// Bibliographic metadata for the homepage. A preprint or a contest entry has
+// its own venue label, even if the authors also have conference publications.
+const resultHistory = (() => {
+  const tr = (en, zh) => isChinese ? zh : en;
+  const others = tr(" et al.", " 等");
+  const qiao = {
+    author: "Qiao" + others, venue: "EUROCRYPT 2017",
+    title: "New Collision Attacks on Round-Reduced Keccak",
+    url: "https://eprint.iacr.org/2017/128",
+  };
+  const tu = {
+    author: "Tu" + others, venue: "ePrint 2026/2107",
+    title: "Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants",
+    url: "https://eprint.iacr.org/2026/2107",
+  };
+  const song = {
+    author: "Song" + others, venue: "CRYPTO 2017",
+    title: "Non-Full Sbox Linearization: Applications to Collision Attacks on Round-Reduced Keccak",
+    url: "https://doi.org/10.1007/978-3-319-63715-0_15",
+  };
+  const westfeld = {
+    author: "Westfeld", venue: "Crunchy Contest 2023",
+    title: "Keccak Crunchy Contest · 200-bit width, two-round collision",
+    url: "https://keccak.team/crunchy_mails/coll-r2-w200-20230104.txt",
+  };
+  const lin = {
+    author: "Lin" + others, venue: "Des. Codes Cryptogr. 2025",
+    title: "Internal differential structure: preimage attacks on up to 5-round Keccak",
+    url: "https://doi.org/10.1007/s10623-025-01655-3",
+  };
+  const qin = {
+    author: "Qin" + others, venue: "CRYPTO 2025",
+    title: "Guess-and-Determine Rebound: Applications to Key Collisions on AES",
+    url: "https://doi.org/10.1007/978-3-032-01901-1_5",
+  };
+  const taiyama = {
+    author: "Taiyama" + others, venue: "ASIACRYPT 2024",
+    title: "Key Collisions on AES and Its Applications",
+    url: "https://eprint.iacr.org/2024/1508",
+  };
+  const kolbl = {
+    author: "Kölbl", venue: "ePrint 2026/3009",
+    title: "Practical Fixed-Plaintext Key Collisions on Reduced-Round AES",
+    url: "https://eprint.iacr.org/2026/3009",
+  };
+  const dong = {
+    author: "Dong" + others, venue: "CRYPTO 2022",
+    title: "Triangulating Rebound Attack on AES-like Hashing",
+    url: "https://eprint.iacr.org/2022/731",
+  };
+  const alda = {
+    author: "Aldà" + others, venue: "LNEE 358 · 2016",
+    title: "Implementation and Improvement of the Partial Sum Attack on 6-Round AES",
+    url: "https://eprint.iacr.org/2014/216",
+  };
+  const lowData = {
+    author: "Kölbl", venue: "ePrint 2026/1865",
+    title: "Polytopic Sieving: Practical Low-Data Key-Recovery Attacks on Reduced-Round AES",
+    url: "https://eprint.iacr.org/2026/1865",
+  };
+  const landelle = {
+    author: "Landelle & Peyrin", venue: "EUROCRYPT 2013",
+    title: "Cryptanalysis of Full RIPEMD-128",
+    url: "https://doi.org/10.1007/978-3-642-38348-9_14",
+  };
+  const lu42 = {
+    author: "Lu" + others, venue: "ePrint 2026/1744",
+    title: "Improved Collision Attack on RIPEMD-160",
+    url: "https://eprint.iacr.org/2026/1744",
+  };
+  const lu45 = {
+    author: "Lu" + others, venue: "ePrint 2026/3312",
+    title: "Practical Collision Attack on 45-step RIPEMD-160",
+    url: "https://eprint.iacr.org/2026/3312",
+  };
+
+  const prior = (rounds, cost, source, note = "") => ({ rounds, cost, source, note });
+  const qiao800 = prior(5, tr("2^35 search", "搜索量 2^35"), qiao, tr("Unequal lengths", "消息不等长"));
+  // Compare against public availability, not the manuscript submission date.
+  const simultaneous = tr("Contemporaneous work · 2026-11-26 · zero IV", "同期工作 · 2026-11-26 · 全零 IV");
+  const mmo = prior(6, "2^24", dong);
+  const hash42 = prior(42, "2^47.4", lu42);
+  const hash45 = prior(45, tr("Cost unreported", "复杂度未报告"), lu45);
+  const sameDay = { ...hash45, note: tr("Published the same day · 2026-12-13", "同日公开 · 2026-12-13") };
+  const windowNote = tr("No matching window", "无同窗口对照");
+  // A 'by' date is an upper bound from verification or archiving. All dates
+  // use Pacific time. Costs apply only to the displayed round/step count.
+  return {
+    "k800-6": {
+      name: "Keccak-800", track: tr("Contest collision", "竞赛碰撞"),
+      date: "2026-11-12", cost: "2^49.46", prior: qiao800,
+    },
+    "k800-5": {
+      name: "Keccak-800", track: tr("Equal-length collision", "等长碰撞"),
+      date: "2026-11-11", cost: tr("30.29 s · 1 block", "30.29 秒 · 单分组"), prior: qiao800,
+    },
+    "k1600-6": {
+      name: "Keccak-1600", track: tr("Equal-length collision", "等长碰撞"),
+      date: "2026-11-15", cost: "2^38.52",
+      prior: prior(6, "0.75 GPU·h", tu, tr("160-bit digest", "160 比特摘要")),
+      related: prior(6, tr("2^50 evaluations of 4.5 rounds", "2^50 次 4.5 轮运算"), song, tr("First contest solution", "竞赛首解")),
+    },
+    "k1600-5": {
+      name: "Keccak-1600", track: tr("Single-block collision", "单分组碰撞"),
+      date: "2026-11-14", cost: tr("0.899 ms", "0.899 毫秒"),
+      prior: prior(5, tr("2^40 search", "搜索量 2^40"), qiao, tr("Unequal lengths", "消息不等长")),
+    },
+    "k200-2-collision": {
+      name: "Keccak-200", track: tr("Full-state collision · start 9", "全状态碰撞 · 起始轮 9"),
+      date: "2026-11-10", cost: tr("10.37 min", "10.37 分钟"),
+      prior: prior(2, tr("Cost unreported", "复杂度未报告"), westfeld, tr("Contest · start 3", "竞赛 · 起始轮 3")),
+    },
+    "k200-2-preimage": {
+      name: "Keccak-200", track: tr("Preimage · start 3", "原像 · 起始轮 3"),
+      date: "2026-11-15", by: true, cost: tr("477 bits", "477 比特"),
+      prior: prior(2, "2^49.0", lin, tr("517 bits", "517 比特")),
+    },
+    "k200-3-preimage": {
+      name: "Keccak-200", track: tr("Preimage · extended window", "原像 · 扩展窗口"),
+      date: "2026-11-16", cost: tr("2 h 37 min", "2 小时 37 分钟"), missing: windowNote,
+    },
+    "k1600-5-preimage": {
+      name: "Keccak-1600", track: tr("Preimage · extended window", "原像 · 扩展窗口"),
+      date: "2026-11-19", cost: "2^47.56", missing: windowNote,
+    },
+    "aes-1A-128": {
+      date: "2026-11-19", cost: "2^36",
+      prior: prior(3, "2^35", qin, tr("Published zero-IV pair", "已公开的全零 IV 样例")),
+    },
+    "aes-1A-256": { date: "2026-12-07", cost: "2^42", prior: prior(9, "2^30", taiyama) },
+    "aes-1B-128": {
+      date: "2026-11-26", cost: "2^37.4",
+      prior: prior(3, "2^35", qin), related: prior(4, "2^43.7", kolbl, simultaneous),
+    },
+    "aes-1B-192": {
+      date: "2026-11-26", cost: tr("Cost unreported", "复杂度未报告"),
+      prior: prior(5, "2^21", qin), related: prior(6, "2^48.4", kolbl, simultaneous),
+    },
+    "aes-1B-256": {
+      date: "2026-11-25", by: true, cost: "2^43.85",
+      prior: prior(6, "2^21", qin), related: prior(7, "2^38.3", kolbl, simultaneous),
+    },
+    "aes-1C-128": { date: "2026-11-18", cost: "2^36.5" },
+    "aes-1C-192": { date: "2026-12-13", cost: tr("≈15–25 min", "约 15–25 分钟") },
+    "aes-1C-256": { date: "2026-12-13", cost: tr("8.1–20.3 min", "8.1–20.3 分钟") },
+    "aes-1D-128": { date: "2026-12-15", cost: "2^43.01" },
+    "aes-1D-192": { date: "2026-12-15", cost: "2^42.60" },
+    "aes-1D-256": { date: "2026-12-07", by: true, cost: "2^48" },
+    "aes-2A-128": { date: "2026-11-18", cost: "2^31.97", prior: mmo },
+    "aes-2B-128": { date: "2026-11-19", by: true, cost: "2^48" },
+    "aes-2C-128": { date: "2026-11-23", by: true, cost: tr("Cost unreported", "复杂度未报告") },
+    "aes-3A-128": {
+      date: "2026-11-25", cost: tr("2^33 queries", "2^33 次查询"), note: tr("300–301 s", "300–301 秒"),
+      prior: prior(6, tr("2^33 queries", "2^33 次查询"), alda, tr("12.1 days on average", "平均 12.1 天")),
+    },
+    "aes-3B-128": {
+      date: "2026-11-28", by: true, cost: "2^32", note: tr("5–6 queries", "5–6 次查询"),
+      prior: prior(4, "2^34", lowData, tr("4 queries", "4 次查询")),
+    },
+    "aes-4A-sfs-128": { date: "2026-11-25", by: true, cost: "2^31.97", prior: mmo },
+    "aes-4A-fs-128": { date: "2026-11-26", by: true, cost: "2^36" },
+    "aes-4B-128": { date: "2026-11-26", cost: "2^48" },
+    "aes-4C-128": { date: "2026-11-26", cost: "2^48" },
+    "ripemd128-64": {
+      date: "2026-12-06", by: true,
+      prior: prior(64, "2^61.57", landelle, tr("Theoretical", "理论估算")),
+    },
+    "ripemd160-50": { date: "2026-12-15", prior: hash45 },
+    "ripemd160-48": { date: "2026-12-13", prior: hash42, related: sameDay },
+    "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
+  };
+})();
