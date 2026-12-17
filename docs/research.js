@@ -242,7 +242,7 @@ function initializeResearchResults(allResults) {
       const day = document.createElement("time");
       day.dateTime = date;
       day.textContent = date;
-      if (by) obtained.append("≤ ");
+      if (by) day.title = isChinese ? "核验或归档日期" : "Verification or archive date";
       obtained.append(day);
     } else {
       obtained.textContent = "—";
