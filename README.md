@@ -4,9 +4,9 @@
 
 **Dayan (大衍) Cryptography Lab, Tsinghua University**
 
-Practical results for AES, Keccak, and RIPEMD.
+Practical results for AES, Keccak, RIPEMD, and SM3.
 
-[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
+[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SM3 collisions](#sm3-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
 
 Open `docs/index.html` from a local checkout to preview the research site. The interactive AES leaderboard is at `docs/aes.html`.
 
@@ -15,6 +15,8 @@ The original project materials may be used, modified, and redistributed for nonc
 > **Highlights**
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
+>
+> The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function.
 
 ## Tianwen Agent
 
@@ -206,6 +208,18 @@ b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2
 ```
 
 </details>
+
+## SM3 collisions
+
+The [SM3 results](https://dayancryptolab.github.io/WishfulCryptanalysis/?family=sm3#results) cover semi-free-start (SFS) collisions in the reduced-round SM3 compression function. Each pair consists of two distinct messages with the same chosen initial value.
+
+| Rounds | Message pairs | Verified or archived (Pacific time) | Verification |
+| :--- | ---: | :--- | :--- |
+| **29** | 1 | 2026-12-16 | Marked as verified in the experiment record |
+| **28** | 4 | 2026-12-16 | Checked with two independent implementations |
+| **25** | 3 | 2026-12-13 | Independently verified |
+
+For **25 rounds**, the median time per collision was **5.22 seconds** across 29 runs on one CPU core. This corresponds to approximately 2<sup>27.5</sup> calls to the 25-round compression function. The 28- and 29-round records do not report runtimes or cost estimates.
 
 ## Verify the results
 
