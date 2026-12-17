@@ -179,3 +179,45 @@ const resultHistory = (() => {
     "sm3-sfs-25": { date: "2026-12-13", by: true, cost: "≈2^27.5", prior: sm3Sfs },
   };
 })();
+
+// First main-branch activity containing each result in DayanCryptoLab/WishfulCryptanalysis.
+// Use the repository activity API timestamp, including branch creation for imported results.
+// Keep the round count so that a later record on the same track cannot inherit an older date.
+const resultUploads = (() => {
+  const uploads = {};
+  function record(timestamp, sha, counts) {
+    for (const [id, rounds] of Object.entries(counts)) {
+      uploads[id] = { timestamp, sha, rounds };
+    }
+  }
+
+  record("2026-11-20T10:51:51Z", "8965d73e5f4b07d230ad568adaa4832d39c1a602", {
+    "k800-6": 6, "k800-5": 5, "k1600-6": 6, "k1600-5": 5,
+    "k200-2-collision": 2, "k200-2-preimage": 2, "k200-3-preimage": 3, "aes-1C-128": 4,
+    "aes-2A-128": 7, "aes-2B-128": 6,
+  });
+  record("2026-11-20T16:03:04Z", "2985419aee4387899a083cce49497d348fdff86c", {
+    "k1600-5-preimage": 5, "aes-1A-128": 6,
+  });
+  record("2026-11-28T17:31:21Z", "4057a7be684765178efb52ca8b7bccbca32d4b86", {
+    "aes-1B-128": 4, "aes-1B-192": 5, "aes-1B-256": 7, "aes-2C-128": 6,
+    "aes-4A-sfs-128": 7, "aes-4A-fs-128": 7, "aes-4B-128": 6, "aes-4C-128": 6,
+  });
+  record("2026-12-06T11:50:06Z", "989ea130bbd83d95d2eb3d6b5c7f40f100240de2", {
+    "ripemd128-64": 64,
+  });
+  record("2026-12-08T15:32:46Z", "9e4cdfdf4ebc0fc9452013c097d39212db7f5d6f", {
+    "aes-1A-256": 11, "aes-1D-256": 13,
+  });
+  record("2026-12-16T03:06:04Z", "e6edce60a9bfc21ddafa4bcd8bd9d3555fcec2c0", {
+    "aes-1C-192": 6, "aes-1C-256": 11, "aes-1D-128": 7, "ripemd160-50": 50,
+    "ripemd160-48": 48, "ripemd160-47": 47,
+  });
+  record("2026-12-16T05:22:50Z", "1853f96488c6597b88d2043dd8277bc2dd6d55b1", {
+    "aes-1D-192": 9,
+  });
+  record("2026-12-17T16:37:38Z", "d1b5e7938d740f634c4f030b55079f81495a75f2", {
+    "sm3-sfs-29": 29, "sm3-sfs-28": 28, "sm3-sfs-25": 25,
+  });
+  return uploads;
+})();

@@ -6,15 +6,15 @@
   <meta name="description" data-i18n="description" data-i18n-attr="content" content="Wishful Cryptanalysis research report and practical results on Keccak, AES, RIPEMD, and SM3.">
   <meta name="color-scheme" content="light">
   <title data-i18n="pageTitle">Wishful Cryptanalysis · Research and Results</title>
-  <link rel="stylesheet" href="research.css?v=10">
+  <link rel="stylesheet" href="research.css?v=11">
   <script src="language.js?v=6" defer></script>
-  <script src="research-zh.js?v=11" defer></script>
+  <script src="research-zh.js?v=12" defer></script>
   <script src="paper-results.js?v=2" defer></script>
   <script src="aes-zh.js?v=9" defer></script>
   <script src="records.js?v=9" defer></script>
   <script src="ripemd.js?v=3" defer></script>
-  <script src="result-history.js?v=3" defer></script>
-  <script src="research.js?v=9" defer></script>
+  <script src="result-history.js?v=4" defer></script>
+  <script src="research.js?v=10" defer></script>
   <script src="site.js?v=7" defer></script>
 </head>
 <body>
@@ -120,6 +120,7 @@
               <tr>
                 <th scope="col" data-i18n="challenge">Challenge</th>
                 <th scope="col" data-i18n="resultDate">Date obtained</th>
+                <th scope="col" data-i18n="uploadTime">GitHub upload (UTC)</th>
                 <th scope="col" data-i18n="ourResult">Our result</th>
                 <th scope="col" data-i18n="priorResult">Prior record</th>
                 <th scope="col" data-i18n="source">Source</th>
@@ -129,8 +130,8 @@
           </table>
         </div>
         <noscript><p>Enable JavaScript to filter the current results. Table 3 of the paper contains the original results.</p></noscript>
-        <p class="scope-note" id="results-key" data-i18n="resultsKey">Dates use Pacific time. ≤ means verified or archived by that date. A dash means we could not verify a comparable prior result.</p>
-        <p class="scope-note" data-i18n="costNote">We list the highest round or step count we could verify in earlier public work. Each source uses its own cost model. Timings and query counts are labeled separately.</p>
+        <p class="scope-note" id="results-key" data-i18n="resultsKey">Experiment dates use Pacific time. ≤ means verified or archived by that date. GitHub times show each result’s first push to this repository’s main branch in UTC. Select a timestamp to see the commit.</p>
+        <p class="scope-note" data-i18n="costNote">Prior records show the highest round or step count we could verify in earlier public work. A dash means we found no verified comparison. Each source uses its own cost model. Timings and query counts are labeled separately.</p>
         <p class="scope-note" id="keccak-note"><strong data-i18n="roundWindows">Round windows.</strong> <span data-i18n="roundWindowNote">The three-round width-200 and five-round width-1600 Keccak preimages match the full targets within their stated extended round windows.</span></p>
         <p class="compilation-note" data-i18n="compilationNote">We used Codex to compile this table. We will continue checking the records and filling in missing dates and references.</p>
 

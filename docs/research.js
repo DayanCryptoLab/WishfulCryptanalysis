@@ -195,6 +195,31 @@ function initializeResearchResults(allResults) {
     return cell;
   }
 
+  function uploadCell(result) {
+    const cell = document.createElement("td");
+    cell.className = "result-upload";
+    cell.dataset.label = isChinese ? "GitHub 上传（UTC）" : "GitHub upload (UTC)";
+    const upload = resultUploads[result.id];
+    if (!upload || upload.rounds !== result.rounds) {
+      cell.textContent = "—";
+      return cell;
+    }
+
+    const link = document.createElement("a");
+    link.href = `https://github.com/DayanCryptoLab/WishfulCryptanalysis/commit/${upload.sha}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = isChinese ? "在 GitHub 查看首次上传的提交" : "View the first upload on GitHub";
+    const timestamp = document.createElement("time");
+    timestamp.dateTime = upload.timestamp;
+    const clock = document.createElement("span");
+    clock.textContent = upload.timestamp.slice(11, 19);
+    timestamp.append(upload.timestamp.slice(0, 10), " ", clock);
+    link.append(timestamp);
+    cell.append(link);
+    return cell;
+  }
+
   function makeRow(result, link) {
     const history = resultHistory[result.id] ?? {};
     const { prior, date, by } = history;
@@ -229,7 +254,7 @@ function initializeResearchResults(allResults) {
     const source = document.createElement("td");
     source.className = "result-source";
     source.append(prior ? citation(prior.source) : "—");
-    row.append(heading, obtained, ours, previous, source);
+    row.append(heading, obtained, uploadCell(result), ours, previous, source);
     return row;
   }
 
