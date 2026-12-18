@@ -37,12 +37,14 @@ The message block serves as the AES key. The two-block challenge requires distin
 | Challenge | Instance | Previous practical result | Verified here |
 | :--- | :--- | :--- | :--- |
 | **1A · SFS** | AES-128-DM | **3 rounds**, a zero-IV pair also meets the SFS condition. [Qin, Bi & Dong, CRYPTO 2025][qbd-zero] | **6 rounds**, 308 s on a laptop (`1A-5`). The 5-round run took 0.625 s (`1A-3`) |
-| **1A · SFS** | AES-192-DM | **7 rounds**, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | — |
+| **1A · SFS** | AES-192-DM | **7 rounds**, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | **8 rounds**, three collision pairs on one machine in 28.50, 36.96 and 52.18 s (`#100`) |
 | **1A · SFS** | AES-256-DM | **9 rounds**, published pair found in 12 h. [Taiyama et al., ASIACRYPT 2024][taiyama] | — |
 | **1B · One block, fixed IV** | AES-128-DM | **3 rounds**, zero IV, published pairs. [Qin, Bi & Dong, CRYPTO 2025][qbd-zero] | **3 rounds**, 0.64 ms (`ZERO-IV`, `1B-2`) and 2.65 ms (`AES-CRUNCHY-v1`, `1B-3`) |
-| **1B · One block, fixed IV** | AES-192-DM | **5 rounds**, fixed target, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | — |
+| **1B · One block, fixed IV** | AES-192-DM | **6 rounds**, zero IV only. [Kölbl, ePrint 2026/3009](https://eprint.iacr.org/2026/3009) | **6 rounds**, one pair each for `AES-CRUNCHY-v1` (`#101`) and `ZERO-IV` (`#102`). Total runtimes were not reported |
 | **1B · One block, fixed IV** | AES-256-DM | **6 rounds**, fixed target, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | — |
 | **1C · Two blocks, fixed IV** | AES-128-DM | — | **4 rounds**, 589.784 s (`ZERO-IV`, `1C-1`) and 157.012 s (`AES-CRUNCHY-v1`, `1C-2`) |
+
+For AES-192-DM, the reported cost per collision is about 2<sup>21.79</sup> eight-round AES-192 evaluations for SFS and 2<sup>39.19</sup> six-round evaluations for the single-block fixed-IV case. `#99` through `#102` refer to the local results archive.
 
 The bundled two-round `ZERO-IV` baseline (`1B-1`) is the example in Taiyama et al.'s 2026 Table 12. [IACR Communications in Cryptology][taiyama-vector]
 
@@ -68,7 +70,7 @@ All four cases use one message block. Semi-free-start (SFS) cases use a shared i
 
 ### Two-block fixed-IV and single-block free-start collisions
 
-In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The five free-start (FS) cases use distinct initial chaining values and distinct message blocks. All nine cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
+In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The six free-start (FS) cases use distinct initial chaining values and distinct message blocks. All ten cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
 
 | Local ID / archive | Construction | Rounds | Conditions | Measured time |
 | :--- | :--- | ---: | :--- | :--- |
@@ -81,8 +83,9 @@ In the four fixed-IV cases, the chaining values differ after the first block and
 | `1D-5` / `#96` | AES-192-DM | 7 | FS, one CPU core | 0.439 μs from a cold start, 0.367 μs per collision amortized |
 | `1D-6` / `#97` | AES-192-DM | 8 | FS, 1 or 12 CPU cores | About 19.2 ms per collision on one core or 1.97 ms on 12 cores |
 | `1D-7` / `#98` | AES-192-DM | 9 | FS, about 1,800 CPU cores | 17 min 44 s of search time |
+| `#99` | AES-192-DM | 10 | Single-block FS, about 18 CPU cores | 6 min 17 s |
 
-Based on benchmark timings, the estimated time complexity is 2<sup>16.90</sup> eight-round AES-192 evaluations for `1D-6` and 2<sup>42.60</sup> nine-round AES-192 evaluations for `1D-7`.
+Based on benchmark timings, the estimated time complexity is 2<sup>16.90</sup> eight-round AES-192 evaluations for `1D-6` and 2<sup>42.60</sup> nine-round AES-192 evaluations for `1D-7`. For `#99`, the measured time on 18 cores corresponds to approximately 2<sup>34.48</sup> ten-round AES-192 evaluations.
 
 The pairs in `1D-3` and `1D-4` also satisfy the AES-128-MMO free-start conditions. Each pair counts once.
 
