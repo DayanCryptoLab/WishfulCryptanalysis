@@ -133,14 +133,19 @@ const resultHistory = (() => {
       date: "2026-11-19", cost: "2^36",
       prior: prior(3, "2^35", qin, tr("Published zero-IV pair", "已公开的全零 IV 样例")),
     },
+    "aes-1A-192": {
+      date: "2026-12-16", by: true, cost: "2^21.79",
+      prior: prior(7, tr("A few minutes", "数分钟"), qin),
+    },
     "aes-1A-256": { date: "2026-12-07", cost: "2^42", prior: prior(9, "2^30", taiyama) },
     "aes-1B-128": {
       date: "2026-11-26", cost: "2^37.4",
       prior: prior(3, "2^35", qin), related: prior(4, "2^43.7", kolbl, simultaneous),
     },
     "aes-1B-192": {
-      date: "2026-11-26", cost: tr("Cost unreported", "复杂度未报告"),
-      prior: prior(5, "2^21", qin), related: prior(6, "2^48.4", kolbl, simultaneous),
+      date: "2026-12-18", by: true, cost: "2^39.19",
+      prior: prior(6, "2^48.4", kolbl, tr("Zero IV only", "仅全零 IV")),
+      related: prior(5, "2^21", qin, tr("Earlier fixed-IV result", "早期固定 IV 结果")),
     },
     "aes-1B-256": {
       date: "2026-11-25", by: true, cost: "2^43.85",
@@ -150,7 +155,7 @@ const resultHistory = (() => {
     "aes-1C-192": { date: "2026-12-13", cost: tr("≈15–25 min", "约 15–25 分钟") },
     "aes-1C-256": { date: "2026-12-13", cost: tr("8.1–20.3 min", "8.1–20.3 分钟") },
     "aes-1D-128": { date: "2026-12-15", cost: "2^43.01" },
-    "aes-1D-192": { date: "2026-12-15", cost: "2^42.60" },
+    "aes-1D-192": { date: "2026-12-15", by: true, cost: "2^34.48" },
     "aes-1D-256": { date: "2026-12-07", by: true, cost: "2^48" },
     "aes-2A-128": { date: "2026-11-18", cost: "2^31.97", prior: mmo },
     "aes-2B-128": { date: "2026-11-19", by: true, cost: "2^48" },
@@ -200,7 +205,7 @@ const resultUploads = (() => {
     "k1600-5-preimage": 5, "aes-1A-128": 6,
   });
   record("2026-11-28T17:31:21Z", "4057a7be684765178efb52ca8b7bccbca32d4b86", {
-    "aes-1B-128": 4, "aes-1B-192": 5, "aes-1B-256": 7, "aes-2C-128": 6,
+    "aes-1B-128": 4, "aes-1B-256": 7, "aes-2C-128": 6,
     "aes-4A-sfs-128": 7, "aes-4A-fs-128": 7, "aes-4B-128": 6, "aes-4C-128": 6,
   });
   record("2026-12-06T11:50:06Z", "989ea130bbd83d95d2eb3d6b5c7f40f100240de2", {
@@ -213,11 +218,11 @@ const resultUploads = (() => {
     "aes-1C-192": 6, "aes-1C-256": 11, "aes-1D-128": 7, "ripemd160-50": 50,
     "ripemd160-48": 48, "ripemd160-47": 47,
   });
-  record("2026-12-16T05:22:50Z", "1853f96488c6597b88d2043dd8277bc2dd6d55b1", {
-    "aes-1D-192": 9,
-  });
   record("2026-12-17T16:37:38Z", "d1b5e7938d740f634c4f030b55079f81495a75f2", {
     "sm3-sfs-29": 29, "sm3-sfs-28": 28, "sm3-sfs-25": 25,
+  });
+  record("2026-12-18T09:47:02Z", "9123760e633bda8280052a3e30afad8ddbf09307", {
+    "aes-1A-192": 8, "aes-1B-192": 6, "aes-1D-192": 10,
   });
   return uploads;
 })();

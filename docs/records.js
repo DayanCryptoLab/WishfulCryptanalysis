@@ -36,9 +36,9 @@ const englishLeaderboardRecords = [
       },
     },
     project: {
-      rounds: 7,
-      detail: "Two runs took 31 ms (1A-6) and 20.0 ms (1A-7). No runtime is listed for 1A-8.",
-      localWitnesses: "1A-6, 1A-7, 1A-8",
+      rounds: 8,
+      detail: "Three 8-round pairs took 28.50, 36.96 and 52.18 s on one machine. The estimated cost per collision is 2^21.79 eight-round AES-192 evaluations.",
+      localWitnesses: "#100, 1A-6, 1A-7, 1A-8",
     },
   },
   {
@@ -92,17 +92,17 @@ const englishLeaderboardRecords = [
     variant: "AES-192-DM",
     detail: "One message block under a prescribed IV",
     prior: {
-      rounds: 5,
-      detail: "Fixed target, minutes on one CPU core.",
+      rounds: 6,
+      detail: "Zero IV only. Estimated cost of 2^48.4 AES evaluations.",
       source: {
-        label: "Qin, Bi & Dong, CRYPTO 2025",
-        url: "https://github.com/biwenquan/Guess-and-determine-Rebound",
+        label: "Kölbl, ePrint 2026/3009",
+        url: "https://eprint.iacr.org/2026/3009",
       },
     },
     project: {
-      rounds: 5,
-      detail: "Single-block collisions for both ZERO-IV (1B-3c) and AES-CRUNCHY-v1 (1B-3d). Runtimes are unreported.",
-      localWitnesses: "1B-3c, 1B-3d",
+      rounds: 6,
+      detail: "One 6-round pair each for AES-CRUNCHY-v1 and ZERO-IV. Estimated cost per collision is 2^39.19 six-round AES-192 evaluations. Total runtimes were not reported.",
+      localWitnesses: "#101, #102, 1B-3c, 1B-3d",
     },
   },
   {
@@ -191,9 +191,9 @@ const englishLeaderboardRecords = [
     detail: "Single block with distinct starting chaining values and distinct messages",
     prior: null,
     project: {
-      rounds: 9,
-      detail: "The 9-round search took 17 min 44 s on about 1,800 CPU cores. At 8 rounds, each collision took about 19.2 ms on one core or 1.97 ms on 12 cores. Based on benchmark timings, the estimated time complexity is 2^16.90 AES-192 evaluations at 8 rounds and 2^42.60 at 9 rounds.",
-      localWitnesses: "1D-7, 1D-6, 1D-5",
+      rounds: 10,
+      detail: "The 10-round collision took 6 min 17 s on about 18 CPU cores. Benchmark timings give estimated costs of 2^16.90, 2^42.60 and 2^34.48 AES-192 evaluations at 8, 9 and 10 rounds, respectively.",
+      localWitnesses: "#99, 1D-7, 1D-6, 1D-5",
     },
   },
   {

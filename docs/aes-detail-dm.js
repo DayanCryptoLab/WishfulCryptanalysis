@@ -12,6 +12,13 @@ const dmCases = {
     { id: "1A-6", rounds: 7, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "31 ms" },
     { id: "1A-7", rounds: 7, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "20.0 ms" },
     { id: "1A-8", rounds: 7, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: null },
+    {
+      id: "#100", rounds: 8,
+      en: "Single block · shared, freely chosen IV · three pairs on one machine",
+      zh: "单分组 · 自由选取的共享 IV · 同一台机器上实测 3 对碰撞",
+      time: "28.50 s, 36.96 s and 52.18 s",
+      timeZh: "分别为 28.50 秒、36.96 秒和 52.18 秒",
+    },
   ],
   "1A-256": [
     { id: "1A-9", rounds: 7, en: "Shared, freely chosen IV", zh: "自由选取的共享 IV", time: "18 ms" },
@@ -49,6 +56,8 @@ const dmCases = {
   "1B-192": [
     { id: "1B-3c", rounds: 5, en: "ZERO-IV · all-zero IV", zh: "ZERO-IV · 全零 IV", time: null },
     { id: "1B-3d", rounds: 5, en: "AES-CRUNCHY-v1 · contest-derived IV", zh: "AES-CRUNCHY-v1 · 赛题派生 IV", time: null },
+    { id: "#101", rounds: 6, en: "Single block · AES-CRUNCHY-v1", zh: "单分组 · AES-CRUNCHY-v1", time: null },
+    { id: "#102", rounds: 6, en: "Single block · ZERO-IV", zh: "单分组 · ZERO-IV", time: null },
   ],
   "1B-256": [
     { id: "1B-4", rounds: 5, en: "AES-CRUNCHY-v1. The report gives 0.24 s at five rounds without a per-IV timing.", zh: "AES-CRUNCHY-v1。报告给出五轮耗时 0.24 秒，未按 IV 分列。", time: null },
@@ -143,6 +152,13 @@ const dmCases = {
       zh: "单分组自由起始，初始链接值和消息均互异 · 约 1,800 个 CPU 核心 · 归档 #98",
       time: "17 min 44 s of search time",
       timeZh: "搜索用时 17 分 44 秒",
+    },
+    {
+      id: "#99", rounds: 10,
+      en: "Single-block free-start · distinct starting values and messages · about 18 CPU cores",
+      zh: "单分组自由起始 · 初始链接值和消息均互异 · 约 18 个 CPU 核心",
+      time: "6 min 17 s",
+      timeZh: "6 分 17 秒",
     },
   ],
   "1D-256": [
