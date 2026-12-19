@@ -57,9 +57,9 @@ const englishLeaderboardRecords = [
       },
     },
     project: {
-      rounds: 11,
-      detail: "The 11-round single-block collision took 36.25 s of wall time across 7 GPUs. The new 10-round witness came from an RTX 5090 kernel that hit in 0.0344 s.",
-      localWitnesses: "1A-12, 1A-13, 1A-14, 1A-15, 1A-16",
+      rounds: 12,
+      detail: "The 12-round single-block collision took 6 min 31.9 s (#107). The earlier 11-round run took 36.25 s across 7 GPUs.",
+      localWitnesses: "#107, 1A-12, 1A-13, 1A-14, 1A-15, 1A-16",
     },
   },
   {
@@ -113,17 +113,17 @@ const englishLeaderboardRecords = [
     variant: "AES-256-DM",
     detail: "One message block under a prescribed IV",
     prior: {
-      rounds: 6,
-      detail: "Fixed target, minutes on one CPU core.",
+      rounds: 7,
+      detail: "Zero IV only. Estimated cost of 2^38.3 AES evaluations.",
       source: {
-        label: "Qin, Bi & Dong, CRYPTO 2025",
-        url: "https://github.com/biwenquan/Guess-and-determine-Rebound",
+        label: "Kölbl, ePrint 2026/3009",
+        url: "https://eprint.iacr.org/2026/3009",
       },
     },
     project: {
-      rounds: 7,
-      detail: "Single-block collision hits on an NVIDIA H20 took 58.14 s with AES-CRUNCHY-v1 (1B-8) and 257.66 s with ZERO-IV (1B-9). At 6 rounds, the same IVs took 6.20 s and 144.94 s.",
-      localWitnesses: "1B-6, 1B-7, 1B-8, 1B-9",
+      rounds: 8,
+      detail: "The 8-round single-block collisions took 658.88 s with ZERO-IV (#108) and 735.18 s with AES-CRUNCHY-v1 (#109).",
+      localWitnesses: "#108, #109, 1B-6, 1B-7, 1B-8, 1B-9",
     },
   },
   {
@@ -149,9 +149,9 @@ const englishLeaderboardRecords = [
     detail: "Distinct first-block chaining values",
     prior: null,
     project: {
-      rounds: 6,
-      detail: "Both prescribed IVs yielded 6-round collisions. The first and second blocks took 1163.1 s and 326.45 s with ZERO-IV, and 539.6 s and 360.45 s with AES-CRUNCHY-v1.",
-      localWitnesses: "1C-15, 1C-16",
+      rounds: 8,
+      detail: "Both fixed IVs yielded two-block collisions at 7 and 8 rounds on about 18 CPU cores. At 8 rounds, ZERO-IV took 331.83 s (#105) and AES-CRUNCHY-v1 took 140.23 s (#106).",
+      localWitnesses: "#105, #106, #103, #104, 1C-15, 1C-16",
     },
   },
   {

@@ -45,6 +45,12 @@ const dmCases = {
       time: "36.25 s (wall clock), 13.30 s (winning RTX 5080 task)",
       timeZh: "36.25 秒（墙钟），13.30 秒（RTX 5080 命中任务）",
     },
+    {
+      id: "#107", rounds: 12,
+      en: "Single block · shared, freely chosen IV",
+      zh: "单分组 · 自由选取的共享 IV",
+      time: "6 min 31.9 s", timeZh: "6 分 31.9 秒",
+    },
   ],
   "1B-128": [
     { id: "1B-1", rounds: 2, en: "ZERO-IV · published baseline", zh: "ZERO-IV · 已发表基线", time: null, publicId: true },
@@ -66,6 +72,18 @@ const dmCases = {
     { id: "1B-7", rounds: 6, en: "ZERO-IV. Single block on H20.", zh: "ZERO-IV。H20 上的单分组实验。", time: "144.94 s" },
     { id: "1B-8", rounds: 7, en: "AES-CRUNCHY-v1. Single block on H20.", zh: "AES-CRUNCHY-v1。H20 上的单分组实验。", time: "58.14 s" },
     { id: "1B-9", rounds: 7, en: "ZERO-IV. Single block on H20.", zh: "ZERO-IV。H20 上的单分组实验。", time: "257.66 s" },
+    {
+      id: "#108", rounds: 8,
+      en: "Single block · ZERO-IV",
+      zh: "单分组 · ZERO-IV",
+      time: "658.88 s",
+    },
+    {
+      id: "#109", rounds: 8,
+      en: "Single block · AES-CRUNCHY-v1",
+      zh: "单分组 · AES-CRUNCHY-v1",
+      time: "735.18 s",
+    },
   ],
   "1C-128": [
     { id: "1C-1", rounds: 4, en: "ZERO-IV · two blocks", zh: "ZERO-IV · 双分组", time: "589.784 s", publicId: true },
@@ -85,6 +103,30 @@ const dmCases = {
       zh: "AES-CRUNCHY-v1 · 双分组，首分组链接值互异 · 归档 #91",
       time: "539.6 s (first block), 360.45 s (second block)",
       timeZh: "539.6 秒（首分组），360.45 秒（第二分组）",
+    },
+    {
+      id: "#103", rounds: 7,
+      en: "Two blocks · ZERO-IV · about 18 CPU cores",
+      zh: "双分组 · ZERO-IV · 约 18 个 CPU 核心",
+      time: "87.92 s",
+    },
+    {
+      id: "#104", rounds: 7,
+      en: "Two blocks · AES-CRUNCHY-v1 · about 18 CPU cores",
+      zh: "双分组 · AES-CRUNCHY-v1 · 约 18 个 CPU 核心",
+      time: "26.61 s",
+    },
+    {
+      id: "#105", rounds: 8,
+      en: "Two blocks · ZERO-IV · about 18 CPU cores",
+      zh: "双分组 · ZERO-IV · 约 18 个 CPU 核心",
+      time: "331.83 s",
+    },
+    {
+      id: "#106", rounds: 8,
+      en: "Two blocks · AES-CRUNCHY-v1 · about 18 CPU cores",
+      zh: "双分组 · AES-CRUNCHY-v1 · 约 18 个 CPU 核心",
+      time: "140.23 s",
     },
   ],
   "1C-256": [
