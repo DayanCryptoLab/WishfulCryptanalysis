@@ -28,23 +28,28 @@ Tianwen Agent v1.0.0 is available under its noncommercial license. The source re
 
 The AES variants retain the standard key schedule and 128-bit block size. The last retained round omits MixColumns. For **semi-free-start** (SFS), both inputs share a freely chosen IV. For **fixed IV**, the challenge specifies the IV ahead of time. The bundled tests use the all-zero IV (`ZERO-IV`) and a challenge-specific public IV (`AES-CRUNCHY-v1`).
 
-The previous-record columns show the highest-round comparable results supported by completed experiments or concrete examples in the cited sources. A dash marks a gap in the evidence covered here. Runtimes are from the original runs on their respective hardware. **Verified here** refers to the bundled fixed inputs.
+The tables summarize the [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard). Times come from the reported runs. Numbers such as `#103` identify local archive entries. The public verifier covers only the bundled AES-128 cases. A dash means no comparable prior result is listed.
 
 ### Davies–Meyer collisions
 
 The message block serves as the AES key. The two-block challenge requires distinct first-block chaining values before they converge.
 
-| Challenge | Instance | Previous practical result | Verified here |
+| Challenge | Instance | Previous practical result | Project result |
 | :--- | :--- | :--- | :--- |
 | **1A · SFS** | AES-128-DM | **3 rounds**, a zero-IV pair also meets the SFS condition. [Qin, Bi & Dong, CRYPTO 2025][qbd-zero] | **6 rounds**, 308 s on a laptop (`1A-5`). The 5-round run took 0.625 s (`1A-3`) |
 | **1A · SFS** | AES-192-DM | **7 rounds**, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | **8 rounds**, three collision pairs on one machine in 28.50, 36.96 and 52.18 s (`#100`) |
-| **1A · SFS** | AES-256-DM | **9 rounds**, published pair found in 12 h. [Taiyama et al., ASIACRYPT 2024][taiyama] | — |
-| **1B · One block, fixed IV** | AES-128-DM | **3 rounds**, zero IV, published pairs. [Qin, Bi & Dong, CRYPTO 2025][qbd-zero] | **3 rounds**, 0.64 ms (`ZERO-IV`, `1B-2`) and 2.65 ms (`AES-CRUNCHY-v1`, `1B-3`) |
+| **1A · SFS** | AES-256-DM | **9 rounds**, published pair found in 12 h. [Taiyama et al., ASIACRYPT 2024][taiyama] | **12 rounds**, 6 min 31.9 s (`#107`) |
+| **1B · One block, fixed IV** | AES-128-DM | **3 rounds**, zero IV, published pairs. [Qin, Bi & Dong, CRYPTO 2025][qbd-zero] | **4 rounds**, `ZERO-IV` (`1B-3a`) and `AES-CRUNCHY-v1` (`1B-3b`). Times unreported. The 3-round runs took 0.64 ms (`1B-2`) and 2.65 ms (`1B-3`), respectively. |
 | **1B · One block, fixed IV** | AES-192-DM | **6 rounds**, zero IV only. [Kölbl, ePrint 2026/3009](https://eprint.iacr.org/2026/3009) | **6 rounds**, one pair each for `AES-CRUNCHY-v1` (`#101`) and `ZERO-IV` (`#102`). Total runtimes were not reported |
-| **1B · One block, fixed IV** | AES-256-DM | **6 rounds**, fixed target, minutes on one CPU core. [Qin, Bi & Dong, CRYPTO 2025][qbd-experiments] | — |
+| **1B · One block, fixed IV** | AES-256-DM | **7 rounds**, zero IV only. [Kölbl, ePrint 2026/3009](https://eprint.iacr.org/2026/3009) | **8 rounds**, `ZERO-IV` (`#108`) and `AES-CRUNCHY-v1` (`#109`) |
 | **1C · Two blocks, fixed IV** | AES-128-DM | — | **4 rounds**, 589.784 s (`ZERO-IV`, `1C-1`) and 157.012 s (`AES-CRUNCHY-v1`, `1C-2`) |
+| **1C · Two blocks, fixed IV** | AES-192-DM | — | **8 rounds**, both fixed IVs (`#105`, `#106`). The 7-round cases are `#103` and `#104`. |
+| **1C · Two blocks, fixed IV** | AES-256-DM | — | **11 rounds**, both fixed IVs (`1C-17`, `1C-18`) |
+| **1D · Free-start** | AES-128-DM | — | **7 rounds**, `1D-4` |
+| **1D · Free-start** | AES-192-DM | — | **10 rounds**, `#99` |
+| **1D · Free-start** | AES-256-DM | — | **13 rounds**, `1D-2` |
 
-For AES-192-DM, the reported cost per collision is about 2<sup>21.79</sup> eight-round AES-192 evaluations for SFS and 2<sup>39.19</sup> six-round evaluations for the single-block fixed-IV case. `#99` through `#102` refer to the local results archive.
+For AES-192-DM, the reported cost per collision is about 2<sup>21.79</sup> eight-round AES-192 evaluations for SFS and 2<sup>39.19</sup> six-round evaluations for the single-block fixed-IV case.
 
 The bundled two-round `ZERO-IV` baseline (`1B-1`) is the example in Taiyama et al.'s 2026 Table 12. [IACR Communications in Cryptology][taiyama-vector]
 
@@ -52,30 +57,49 @@ The bundled two-round `ZERO-IV` baseline (`1B-1`) is the example in Taiyama et a
 
 The chaining value serves as the AES key. The fixed-IV challenge accepts equal-length inputs of one or two blocks.
 
-| Challenge | Instance | Previous practical result | Verified here |
+| Challenge | Instance | Previous practical result | Project result |
 | :--- | :--- | :--- | :--- |
 | **2A · SFS** | AES-128-MMO | **6 rounds**, concrete collision pair. [Dong, Guo, Li & Pham, CRYPTO 2022][dglp] | **7 rounds**, 9.172 s (`2A-2`). The 6-round run took 1.55 s (`2A-1`) |
-| **2B · Fixed IV** | AES-128-MMO | — | **6 rounds** with `AES-CRUNCHY-v1` (`2B-4`, winning task took 99.62 s in a distributed run). **5 rounds** in 0.052 s with `AES-CRUNCHY-v1` (`2B-2`) and 23.518 s with `ZERO-IV` (`2B-3`) |
+| **2B · Fixed IV** | AES-128-MMO | — | **6 rounds**, 99.62 s for `AES-CRUNCHY-v1` (`2B-4`) and 6,721.96 s for `ZERO-IV` (`2B-5`), both for the winning task. The 5-round runs took 0.052 s (`2B-2`) and 23.518 s (`2B-3`). |
+| **2C · Multiblock, fixed IV** | AES-128-MMO | — | **6 rounds**, both fixed IVs (`2C-6r`). No separate two-block timing was reported. |
+
+### Miyaguchi–Preneel collisions
+
+| Challenge | Instance | Project result | Case IDs |
+| :--- | :--- | :--- | :--- |
+| **4A · SFS** | AES-128-MP | **7 rounds** | `4A-2` |
+| **4A · FS** | AES-128-MP | **7 rounds** | `4A-6` |
+| **4B · One block, fixed IV** | AES-128-MP | **6 rounds**, both fixed IVs | `4B-7`, `4B-8` |
+| **4C · Multiblock, fixed IV** | AES-128-MP | **6 rounds**, both fixed IVs | `4C-7`, `4C-8` |
 
 ### December AES-256-DM collisions
 
-All four cases use one message block. Semi-free-start (SFS) cases use a shared initial chaining value. Free-start (FS) cases use distinct initial chaining values. [English AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html?lang=en#leaderboard)
+These single-block cases cover semi-free-start (SFS), fixed-IV and free-start (FS) collisions.
 
 | Local case ID | Construction | Rounds | Condition | Reported time |
 |---------------|--------------|-------:|-----------|---------------|
 | `1A-15` | AES-256-DM | 10 | SFS, freely chosen IV | 0.0344 s (winning RTX 5090 kernel) |
 | `1A-16` | AES-256-DM | 11 | SFS, freely chosen IV | 36.25 s (wall clock across 7 GPUs), 13.30 s (winning RTX 5080 task) |
+| `#107` | AES-256-DM | 12 | SFS, shared IV | 6 min 31.9 s |
+| `1B-8` | AES-256-DM | 7 | `AES-CRUNCHY-v1` | 58.14 s |
+| `1B-9` | AES-256-DM | 7 | `ZERO-IV` | 257.66 s |
+| `#108` | AES-256-DM | 8 | `ZERO-IV` | 658.88 s |
+| `#109` | AES-256-DM | 8 | `AES-CRUNCHY-v1` | 735.18 s |
 | `1D-1` | AES-256-DM | 12 | FS control | 30.734 s (wall clock), 1.06 s (winning RTX 5090 task) |
 | `1D-2` | AES-256-DM | 13 | FS control | 18.26 min (online wall clock), 30.6003 s (winning kernel) |
 
 ### Two-block fixed-IV and single-block free-start collisions
 
-In the four fixed-IV cases, the chaining values differ after the first block and coincide after the second. The six free-start (FS) cases use distinct initial chaining values and distinct message blocks. All ten cases were verified locally. [AES leaderboard](https://dayancryptolab.github.io/WishfulCryptanalysis/aes.html#leaderboard)
+The two-block cases use a fixed IV. The single-block free-start cases use distinct initial chaining values and messages.
 
 | Local ID / archive | Construction | Rounds | Conditions | Measured time |
 | :--- | :--- | ---: | :--- | :--- |
 | `1C-15` / `#90` | AES-192-DM | 6 | Two blocks, `ZERO-IV` | Block 1 took 1,163.1 s and block 2 took 326.45 s |
 | `1C-16` / `#91` | AES-192-DM | 6 | Two blocks, `AES-CRUNCHY-v1` | Block 1 took 539.6 s and block 2 took 360.45 s |
+| `#103` | AES-192-DM | 7 | Two blocks, `ZERO-IV`, about 18 CPU cores | 87.92 s |
+| `#104` | AES-192-DM | 7 | Two blocks, `AES-CRUNCHY-v1`, about 18 CPU cores | 26.61 s |
+| `#105` | AES-192-DM | 8 | Two blocks, `ZERO-IV`, about 18 CPU cores | 331.83 s |
+| `#106` | AES-192-DM | 8 | Two blocks, `AES-CRUNCHY-v1`, about 18 CPU cores | 140.23 s |
 | `1C-17` / `#92` | AES-256-DM | 11 | Two blocks, `ZERO-IV` | About 8.1 min total (451.56 s + 34.02 s) |
 | `1C-18` / `#93` | AES-256-DM | 11 | Two blocks, `AES-CRUNCHY-v1` | About 20.3 min total (1,213.35 s + 4.29 s) |
 | `1D-3` / `#94` | AES-128-DM | 6 | FS, one CPU core | 92.44 μs per fresh run on average, 0.954 μs per collision amortized |
