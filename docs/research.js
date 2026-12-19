@@ -52,41 +52,7 @@ function currentResearchResults(paper, aes) {
     detailUrl: localizedUrl(`ripemd${pair.bits}.html#record-${pair.steps}`, siteLanguage),
   }));
 
-  const sm3 = [
-    {
-      rounds: 29,
-      result: isChinese
-        ? "实验记录显示，1 对消息在 29 轮时输出相同，到第 30 轮时输出不同。"
-        : "The recorded pair has matching outputs after 29 rounds. The outputs differ after 30 rounds.",
-      reference: isChinese ? "实验记录标记为验证通过" : "Marked as verified in the experiment record",
-    },
-    {
-      rounds: 28,
-      result: isChinese
-        ? "4 对消息在 28 轮时输出相同，到第 29 轮时均不再碰撞。"
-        : "Four pairs have matching outputs after 28 rounds. All four pairs have different outputs after 29 rounds.",
-      reference: isChinese ? "两套独立实现核验通过" : "Checked with two independent implementations",
-    },
-    {
-      rounds: 25,
-      result: isChinese
-        ? "表中复杂度由单核复测的中位耗时折算，单位是每次碰撞所需的等效 25 轮压缩函数调用次数。"
-        : "The cost per collision is based on the median single-core runtime, expressed in equivalent calls to the 25-round compression function.",
-      reference: isChinese ? "3 对消息均通过独立核验" : "Three independently checked pairs",
-      timing: isChinese ? "单核中位耗时 5.22 秒（29 次复测）" : "Median of 5.22 s on one CPU core across 29 runs",
-    },
-  ].map(record => ({
-    ...record,
-    id: `sm3-sfs-${record.rounds}`,
-    family: "sm3",
-    name: "SM3",
-    track: isChinese ? "半自由起始碰撞（SFS）" : "Semi-free-start collision (SFS)",
-    title: isChinese ? `SM3 · ${record.rounds} 轮半自由起始碰撞` : `SM3 · ${record.rounds}-round semi-free-start collision`,
-    scope: "compression",
-    instance: isChinese ? "两条不同消息使用相同的自选初始值" : "Two different messages with the same chosen initial value",
-  }));
-
-  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd, ...sm3];
+  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd];
 }
 
 function initializeResearchResults(allResults) {
@@ -270,13 +236,7 @@ function initializeResearchResults(allResults) {
     summary.textContent = result.result;
     instance.textContent = result.instance;
     reference.textContent = result.reference;
-    artifact.hidden = result.family === "sm3";
-    if (artifact.hidden) {
-      referenceLabel.textContent = isChinese ? "核验情况" : "Verification";
-      artifact.removeAttribute("href");
-      artifact.removeAttribute("hreflang");
-      artifact.textContent = "";
-    } else if (result.detailUrl) {
+    if (result.detailUrl) {
       referenceLabel.textContent = labels.verification;
       artifact.href = result.detailUrl;
       artifact.textContent = labels.leaderboardLink;
@@ -366,12 +326,19 @@ function initializeResearchResults(allResults) {
 
   body.replaceChildren(...rows.map(({ row }) => row));
   document.getElementById("practical-total").textContent = allResults.length;
-  for (const family of ["keccak", "aes", "ripemd", "sm3"]) {
+  for (const family of ["keccak", "aes", "ripemd"]) {
     document.getElementById(`${family}-total`).textContent = allResults.filter(result => result.family === family).length;
   }
-  const requestedFamily = new URLSearchParams(location.search).get("family");
+  const url = new URL(location.href);
+  const requestedFamily = url.searchParams.get("family");
   const initialFamily = ["ripemd128", "ripemd160"].includes(requestedFamily) ? "ripemd" : requestedFamily;
-  filterResults(filters.some((button) => button.dataset.family === initialFamily) ? initialFamily : "all");
+  const supported = filters.some((button) => button.dataset.family === initialFamily);
+  if (requestedFamily !== null && !supported) {
+    url.searchParams.delete("family");
+    history.replaceState(null, "", url);
+    updateLanguageLinks();
+  }
+  filterResults(supported ? initialFamily : "all");
   controls.hidden = false;
   table.hidden = false;
 }

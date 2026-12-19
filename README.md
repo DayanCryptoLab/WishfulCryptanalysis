@@ -238,7 +238,7 @@ b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2
 
 ## SM3 collisions
 
-The [SM3 results](https://dayancryptolab.github.io/WishfulCryptanalysis/?family=sm3#results) cover semi-free-start (SFS) collisions in the reduced-round SM3 compression function. Each pair consists of two distinct messages with the same chosen initial value.
+The SM3 results cover semi-free-start (SFS) collisions in the reduced-round SM3 compression function. Each pair consists of two distinct messages with the same chosen initial value.
 
 | Rounds | Message pairs | GitHub upload (UTC) | Verification |
 | :--- | ---: | :--- | :--- |

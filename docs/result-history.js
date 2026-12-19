@@ -73,11 +73,6 @@ const resultHistory = (() => {
     title: "Practical Collision Attack on 45-step RIPEMD-160",
     url: "https://eprint.iacr.org/2026/3312",
   };
-  const yuan = {
-    author: "Yuan" + others, venue: "ePrint 2026/2700",
-    title: "Practical Collision Attacks on 22- and 23-Step SM3 (Preliminary Version)",
-    url: "https://eprint.iacr.org/2026/2700",
-  };
 
   const prior = (rounds, cost, source, note = "") => ({ rounds, cost, source, note });
   const qiao800 = prior(5, tr("2^35 search", "搜索量 2^35"), qiao, tr("Unequal lengths", "消息不等长"));
@@ -86,7 +81,6 @@ const resultHistory = (() => {
   const mmo = prior(6, "2^24", dong);
   const hash42 = prior(42, "2^47.4", lu42);
   const hash45 = prior(45, tr("Cost unreported", "复杂度未报告"), lu45);
-  const sm3Sfs = prior(24, tr("≈20 min", "约 20 分钟"), yuan);
   const sameDay = { ...hash45, note: tr("Published the same day · 2026-12-13", "同日公开 · 2026-12-13") };
   const windowNote = tr("No matching window", "无同窗口对照");
   // A 'by' date is an upper bound from verification or archiving. All dates
@@ -180,9 +174,6 @@ const resultHistory = (() => {
     "ripemd160-50": { date: "2026-12-15", prior: hash45 },
     "ripemd160-48": { date: "2026-12-13", prior: hash42, related: sameDay },
     "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
-    "sm3-sfs-29": { date: "2026-12-16", by: true, prior: sm3Sfs },
-    "sm3-sfs-28": { date: "2026-12-16", by: true, prior: sm3Sfs },
-    "sm3-sfs-25": { date: "2026-12-13", by: true, cost: "≈2^27.5", prior: sm3Sfs },
   };
 })();
 
@@ -218,9 +209,6 @@ const resultUploads = (() => {
   record("2026-12-16T03:06:04Z", "e6edce60a9bfc21ddafa4bcd8bd9d3555fcec2c0", {
     "aes-1C-256": 11, "aes-1D-128": 7, "ripemd160-50": 50,
     "ripemd160-48": 48, "ripemd160-47": 47,
-  });
-  record("2026-12-17T16:37:38Z", "d1b5e7938d740f634c4f030b55079f81495a75f2", {
-    "sm3-sfs-29": 29, "sm3-sfs-28": 28, "sm3-sfs-25": 25,
   });
   record("2026-12-18T09:47:02Z", "9123760e633bda8280052a3e30afad8ddbf09307", {
     "aes-1A-192": 8, "aes-1B-192": 6, "aes-1D-192": 10,

@@ -10,7 +10,7 @@ const researchAuthors = {
 };
 
 translatePage({
-  description: "许愿式密码分析研究报告及 Keccak、AES、RIPEMD 和 SM3 的实测结果。",
+  description: "许愿式密码分析研究报告及 Keccak、AES 和 RIPEMD 的实测结果。",
   pageTitle: "许愿式密码分析 · 研究与实证结果",
   skip: "跳到正文",
   project: "许愿式密码分析",
@@ -36,7 +36,6 @@ translatePage({
   keccakResults: "Keccak 实证结果",
   aesTracks: "AES 赛道",
   ripemdResults: "RIPEMD 实证结果",
-  sm3Results: "SM3 实证结果",
   research: "研究方法",
   methodTitle: "从研究结论到可核验的见证",
   methodIntro: "许愿式密码分析研究基础模型如何参与密码学研究。报告将智能体主导的探索与独立验证结合，以降轮 Keccak 和 AES-128 哈希挑战考察哪些结果可以直接核验。",
