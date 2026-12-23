@@ -4,9 +4,9 @@
 
 **Dayan (大衍) Cryptography Lab, Tsinghua University**
 
-Practical results for AES, Keccak, RIPEMD, and SM3.
+Practical results for AES, Keccak, RIPEMD, SM3, and Ascon.
 
-[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SM3 collisions](#sm3-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
+[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SM3 collisions](#sm3-collisions) · [Ascon collisions](#ascon-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
 
 Open `docs/index.html` from a local checkout to preview the research site. The interactive AES leaderboard is at `docs/aes.html`.
 
@@ -16,7 +16,7 @@ The original project materials may be used, modified, and redistributed for nonc
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
 >
-> The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function.
+> The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
 
 ## Tianwen Agent
 
@@ -249,6 +249,31 @@ The SM3 results cover semi-free-start (SFS) collisions in the reduced-round SM3 
 For **25 rounds**, the median time per collision was **5.22 seconds** across 29 runs on one CPU core. This corresponds to approximately 2<sup>27.5</sup> calls to the 25-round compression function. The 28- and 29-round records do not report runtimes or cost estimates.
 
 [sm3-upload]: https://github.com/DayanCryptoLab/WishfulCryptanalysis/commit/d1b5e7938d740f634c4f030b55079f81495a75f2
+
+## Ascon collisions
+
+The Ascon result covers a standard-IV collision for 2-round Ascon-Hash256 (`Ascon-Hash256[2r]`, NIST SP 800-232 with the 2-round permutation using the last two round constants `0x5a` and `0x4b` for initialization, absorbing, and squeezing).
+
+| Collision | Shared output (hex) | Verification |
+| :--- | :--- | :--- |
+| **Ascon-Hash256 · 2-round standard-IV collision** | `43ec27c5c7b3d4860fe005a02ceef7647df99081ad16e501b6942a93bd7bac7c` | Independently verified (full 320-bit state collision after 6 rate blocks) |
+
+<details>
+<summary>Ascon-Hash256 · 2-round message pair (48 bytes each, hex)</summary>
+
+**Message 1**
+
+```text
+211ce4b65dc512b2b32808bce35058c843ce28032f94796387e0ee05d2942e3ace71a694861a1c000000000000000000
+```
+
+**Message 2**
+
+```text
+211ce4b65dc512b2b32808bce35058c843ce28032f94796387e0ee05d2942e3a75f0b39f5f3f1f45bad753115ed871f5
+```
+
+</details>
 
 ## Verify the results
 
