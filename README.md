@@ -4,9 +4,9 @@
 
 **Dayan (大衍) Cryptography Lab, Tsinghua University**
 
-Practical results for AES, Keccak, RIPEMD, SM3, and Ascon.
+Practical results for AES, Keccak, RIPEMD, SHA-256, SM3, and Ascon.
 
-[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SM3 collisions](#sm3-collisions) · [Ascon collisions](#ascon-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
+[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SHA-256 collisions](#sha-256-collisions) · [SM3 collisions](#sm3-collisions) · [Ascon collisions](#ascon-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
 
 Open `docs/index.html` from a local checkout to preview the research site. The interactive AES leaderboard is at `docs/aes.html`.
 
@@ -16,7 +16,7 @@ The original project materials may be used, modified, and redistributed for nonc
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
 >
-> The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
+> The [SHA-256 results](#sha-256-collisions) include a **44-round** semi-free-start collision in the compression function. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
 
 ## Tianwen Agent
 
@@ -232,6 +232,37 @@ b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2
 
 ```text
 90ed50a1bb2ffc9cc4d2429debae02484a26b77bb9317902e838513daf839494bf305ff394406b871a11440d9334a3979d851d90404e58cfe7c4c4d13da936f7a68e97640498ea62892826f547679fb6767436c253da4ce73feb23422bef515c6464ce762334c7240cce1e3f33dc96903ea3d5fcdd8c7167064caef4b278eb4875b6462e131e64a4c28ccd78877a13435e23945bbc685d516c8dcf5a9fb05a94ec26bd38b151f1d6f82f0a09060b45fb9703b2dcb3535afe727af91cd206e8c3b34aa38887cb112b61f7eb659c10179108a64a3b09dc49f5ce625a77fa37e0afebbba86d2d8f5f5639996604c5a9e3f6bee298f6236de725b996d759b0f059b29e319e1fb5ec3540699b551ee9eb7bf347ff5ae4805d6cfd0dd75c355c463fb65b3fb92b4739340243cb6586e8bf9d7284e2b94ac9e544b334f6309aec54efae0f3b62cb88dcc416babcc8848e31725a5dd400b658d94eed5db78ddd7ed885630b0d5c385c651727bcf7bc9eb9759de4159b3d1ba7b26fd87e23d203462cbd7ebd953f28c342617fae53916448b77ee3071c24ea0dfc6e417283ed3b185a2db4014199068c46635f854d97e7f757c81ac55b888ef1d9af95ca2000592b6e4babfc7e75168a5ac1f06857fba1a5352b7015e64c4b6174f832ba6aa3e8651224a03417455e74f58b9bcccc74ecdbe7579398e09738152d512b30a1895a6c697afe
+```
+
+</details>
+
+## SHA-256 collisions
+
+The SHA-256 result covers a semi-free-start (SFS) collision in the reduced-round FIPS 180-4 SHA-256 compression function (`r = 0..43`, feed-forward output `(cv + S_44) mod 2^32`). Values are encoded as big-endian 32-bit words.
+
+| Collision | Shared output (hex) | Estimated time complexity |
+| :--- | :--- | :--- |
+| [SHA-256 · 44-round semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha256.html#record-44) | `75fc4e06f5a06f6c2d0056a2c5146359fa3a7da0cf42495003d35490809bad97` | ≈ 2<sup>36</sup> |
+
+<details>
+<summary>SHA-256 · 44-round witness (chaining value and message pair, hex)</summary>
+
+**Chaining value (`cv != IV`, 32 bytes)**
+
+```text
+187c6167e04ccc958e326ac713794c082d57e4ddd1e1866912fe27fe19d25e01
+```
+
+**Message 1 (64 bytes)**
+
+```text
+8970ed595c485506b2e31691bfdec12f0646108cc059b20f0d88f3db44066c19ea0744423249fb54829af44b5e8287e21104385681f16fde3ace6191bffdf9ee
+```
+
+**Message 2 (64 bytes)**
+
+```text
+8970ed595c485506b2e31691bfdec12f0646108c85af1d5362cf784a1ee7818c92e076febe9c3153609ab44bde8287e21104385681f16fdeae4b1f7710637d4e
 ```
 
 </details>
