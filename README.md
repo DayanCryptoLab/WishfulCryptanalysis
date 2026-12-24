@@ -287,7 +287,7 @@ The Ascon result covers a standard-IV collision for 2-round Ascon-Hash256 (`Asco
 
 | Collision | Shared output (hex) | Verification |
 | :--- | :--- | :--- |
-| **Ascon-Hash256 · 2-round standard-IV collision** | `43ec27c5c7b3d4860fe005a02ceef7647df99081ad16e501b6942a93bd7bac7c` | Independently verified (full 320-bit state collision after 6 rate blocks) |
+| [Ascon-Hash256 · 2-round standard-IV collision](https://dayancryptolab.github.io/WishfulCryptanalysis/ascon.html#record-2) | `43ec27c5c7b3d4860fe005a02ceef7647df99081ad16e501b6942a93bd7bac7c` | Independently verified (full 320-bit state collision after 6 rate blocks) |
 
 <details>
 <summary>Ascon-Hash256 · 2-round message pair (48 bytes each, hex)</summary>

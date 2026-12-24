@@ -65,7 +65,22 @@ function currentResearchResults(paper, aes) {
     detailUrl: localizedUrl(`sha256.html#record-${pair.rounds}`, siteLanguage),
   }));
 
-  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd, ...sha256];
+  const ascon = (typeof asconPairs !== "undefined" ? asconPairs : []).map((pair) => ({
+    id: `ascon-hash256-${pair.rounds}`,
+    family: "ascon",
+    name: "Ascon-Hash256",
+    track: isChinese ? "标准 IV 碰撞" : "Standard-IV collision",
+    rounds: pair.rounds,
+    title: `Ascon-Hash256 · ${asconCaseName(pair)}`,
+    instance: isChinese
+      ? "每条消息 48 字节（6 个速率分组后全 320 比特状态碰撞）"
+      : "48 bytes per message (full 320-bit state collision after 6 rate blocks)",
+    scope: "hash",
+    asconPair: pair,
+    detailUrl: localizedUrl(`ascon.html#record-${pair.rounds}`, siteLanguage),
+  }));
+
+  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd, ...sha256, ...ascon];
 }
 
 function initializeResearchResults(allResults) {
@@ -229,7 +244,7 @@ function initializeResearchResults(allResults) {
   let selected;
   const rows = results.map((result) => {
     const link = document.createElement("a");
-    link.href = (result.pair || result.sha256Pair) ? result.detailUrl : "#evidence";
+    link.href = (result.pair || result.sha256Pair || result.asconPair) ? result.detailUrl : "#evidence";
     link.className = "result-link";
     const row = makeRow(result, link);
     link.addEventListener("click", (event) => {
@@ -284,7 +299,7 @@ function initializeResearchResults(allResults) {
     selected = result;
     select.value = result.id;
     showRelatedWork(result);
-    const hasPairPanel = Boolean(result.pair || result.sha256Pair);
+    const hasPairPanel = Boolean(result.pair || result.sha256Pair || result.asconPair);
     evidenceBody.hidden = hasPairPanel;
     pairPanel.hidden = !hasPairPanel;
     if (result.pair) {
@@ -295,6 +310,10 @@ function initializeResearchResults(allResults) {
       pairLink.href = result.detailUrl;
       pairLink.textContent = result.title;
       renderSha256Values(pairPanel.querySelector("dl"), result.sha256Pair);
+    } else if (result.asconPair) {
+      pairLink.href = result.detailUrl;
+      pairLink.textContent = result.title;
+      renderAsconValues(pairPanel.querySelector("dl"), result.asconPair);
     } else {
       showResearchDetails(result);
     }
@@ -344,7 +363,7 @@ function initializeResearchResults(allResults) {
 
   body.replaceChildren(...rows.map(({ row }) => row));
   document.getElementById("practical-total").textContent = allResults.length;
-  for (const family of ["keccak", "aes", "ripemd", "sha256"]) {
+  for (const family of ["keccak", "aes", "ripemd", "sha256", "ascon"]) {
     document.getElementById(`${family}-total`).textContent = allResults.filter(result => result.family === family).length;
   }
   const url = new URL(location.href);
@@ -352,6 +371,7 @@ function initializeResearchResults(allResults) {
   let initialFamily = requestedFamily;
   if (["ripemd128", "ripemd160"].includes(requestedFamily)) initialFamily = "ripemd";
   else if (["sha2", "sha-256"].includes(requestedFamily)) initialFamily = "sha256";
+  else if (["ascon-hash", "ascon-hash256"].includes(requestedFamily)) initialFamily = "ascon";
   const supported = filters.some((button) => button.dataset.family === initialFamily);
   if (requestedFamily !== null && !supported) {
     url.searchParams.delete("family");

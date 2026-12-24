@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n="description" data-i18n-attr="content" content="Wishful Cryptanalysis research report and practical results on Keccak, AES, RIPEMD, and SHA-256.">
+  <meta name="description" data-i18n="description" data-i18n-attr="content" content="Wishful Cryptanalysis research report and practical results on Keccak, AES, RIPEMD, SHA-256, and Ascon.">
   <meta name="color-scheme" content="light">
   <title data-i18n="pageTitle">Wishful Cryptanalysis · Research and Results</title>
-  <link rel="stylesheet" href="research.css?v=14">
+  <link rel="stylesheet" href="research.css?v=15">
   <script src="language.js?v=6" defer></script>
-  <script src="research-zh.js?v=16" defer></script>
+  <script src="research-zh.js?v=17" defer></script>
   <script src="paper-results.js?v=2" defer></script>
   <script src="aes-zh.js?v=11" defer></script>
   <script src="records.js?v=11" defer></script>
   <script src="ripemd.js?v=3" defer></script>
   <script src="sha256.js?v=1" defer></script>
-  <script src="result-history.js?v=8" defer></script>
-  <script src="research.js?v=14" defer></script>
+  <script src="ascon.js?v=1" defer></script>
+  <script src="result-history.js?v=9" defer></script>
+  <script src="research.js?v=15" defer></script>
   <script src="site.js?v=7" defer></script>
 </head>
 <body>
@@ -72,12 +73,13 @@
         </div>
 
         <dl class="highlights" aria-label="Practical results and paper witnesses" data-i18n="highlights" data-i18n-attr="aria-label">
-          <div><dt data-i18n="resultEntries">Practical result entries</dt><dd id="practical-total">42</dd></div>
+          <div><dt data-i18n="resultEntries">Practical result entries</dt><dd id="practical-total">43</dd></div>
           <div><dt data-i18n="witnesses">Witnesses archived with the paper</dt><dd>25</dd></div>
           <div><dt data-i18n="keccakResults">Keccak results</dt><dd id="keccak-total">8</dd></div>
           <div><dt data-i18n="aesTracks">AES tracks</dt><dd id="aes-total">29</dd></div>
           <div><dt data-i18n="ripemdResults">RIPEMD results</dt><dd id="ripemd-total">4</dd></div>
           <div><dt data-i18n="sha256Results">SHA-256 results</dt><dd id="sha256-total">1</dd></div>
+          <div><dt data-i18n="asconResults">Ascon results</dt><dd id="ascon-total">1</dd></div>
         </dl>
       </div>
     </section>
@@ -112,6 +114,7 @@
             <button type="button" data-family="aes" aria-pressed="false">AES</button>
             <button type="button" data-family="ripemd" aria-pressed="false">RIPEMD</button>
             <button type="button" data-family="sha256" aria-pressed="false">SHA-256</button>
+            <button type="button" data-family="ascon" aria-pressed="false">Ascon</button>
           </div>
           <span id="result-count" role="status"></span>
         </div>
@@ -222,6 +225,7 @@ python3 -E -B aes-challenge/verify_all_results.py</code></pre>
         <a href="aes.html" data-local-page data-i18n="aesFooter">AES leaderboard</a>
         <a href="index.html?family=ripemd#results" data-local-page>RIPEMD</a>
         <a href="index.html?family=sha256#results" data-local-page>SHA-256</a>
+        <a href="index.html?family=ascon#results" data-local-page>Ascon</a>
         <a href="https://github.com/DayanCryptoLab/WishfulCryptanalysis" data-i18n="repository">Repository</a>
       </div>
     </div>
