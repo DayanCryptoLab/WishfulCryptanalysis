@@ -1,0 +1,103 @@
+const sha512Pairs = [
+  {
+    steps: 41,
+    cv:
+      "2bcfd54480890f7e7d286b72f3d1a9e81e6b3f02552a026936f03165e6553481" +
+      "70ea3d6ca84b64be77c49a66cac95d832c0c8b49159de9c324cb5187303f7be7",
+    message1:
+      "6328f8d4f46ef1e47a22540d48365f40af3619da9f10fa36486966787cfc4348" +
+      "c10cd317e7058e147c047afbbc360f1cc94f2a1e434933540abd813f9675b001" +
+      "3603a4466af3a2f7a8485f536b0541c48a21f4dcb049a66c915f68dc0e8ae761" +
+      "5f9952bc0340d0058a693a945e185f9606833fab23d26681a2622dd08c677ff8",
+    message2:
+      "c45bd1978e333c367d184dcc94737f798a9daad3072be0d2e9fb5b2c77b0df51" +
+      "deef886d81ea27cea6ee84dda23911afa41fc09d758185c5ca580f18e0cd472d" +
+      "93eaef8c4355a126ba766d6bb60f426fd021d0541d9945ff7b22382f0e2a675f" +
+      "91b7d6585dc0d0091170454dde185f96f6b1ba2b23d26681825fadd08c677ff8",
+    output:
+      "0b448be61ce5bf547d2b7f3018548574e3cb332fda7774d021382b2db90f3763" +
+      "9f8e51e35106bbe5205b07848a181e0761f136670c3fe28a625ea4db4ef91410",
+  },
+];
+
+function sha512CaseName({ steps }) {
+  return isChinese ? `${steps} 步半自由起始碰撞` : `${steps}-step semi-free-start collision`;
+}
+
+function renderSha512Values(list, pair) {
+  const headerItems = [];
+  if (pair.workLog2 != null) {
+    const workLabel = document.createElement("dt");
+    workLabel.textContent = isChinese ? "估算时间复杂度" : "Estimated time complexity";
+    const work = document.createElement("dd");
+    const workSup = document.createElement("sup");
+    workSup.textContent = String(pair.workLog2);
+    work.append(
+      isChinese ? "约 2" : "≈ 2",
+      workSup,
+      isChinese
+        ? ` 次等效 ${pair.steps} 步压缩函数调用`
+        : ` equivalent ${pair.steps}-step compression function calls`
+    );
+    headerItems.push(workLabel, work);
+  }
+
+  const specLabel = document.createElement("dt");
+  specLabel.textContent = isChinese ? "压缩函数定义" : "Compression function specification";
+  const spec = document.createElement("dd");
+  const modSup = document.createElement("sup");
+  modSup.textContent = "64";
+  if (isChinese) {
+    spec.append(
+      `标准 SHA-512 压缩函数（r = 0..${pair.steps - 1}），输出 (C + S_${pair.steps}) mod 2`,
+      modSup,
+      `，大端 64 比特字；第 ${pair.steps + 1} 步输出不再碰撞`
+    );
+  } else {
+    spec.append(
+      `Standard FIPS 180-4 SHA-512 compression function (r = 0..${pair.steps - 1}), output (C + S_${pair.steps}) mod 2`,
+      modSup,
+      `, big-endian 64-bit words; outputs differ after ${pair.steps + 1} steps`
+    );
+  }
+  headerItems.push(specLabel, spec);
+
+  const fields = [
+    [
+      isChinese ? "共享链值 C（C != IV，64 字节，十六进制）" : "Shared chaining value C (C != IV, 64 bytes, hex)",
+      pair.cv,
+    ],
+    [isChinese ? "消息 1（128 字节，十六进制）" : "Message 1 (128 bytes, hex)", pair.message1],
+    [isChinese ? "消息 2（128 字节，十六进制）" : "Message 2 (128 bytes, hex)", pair.message2],
+    [isChinese ? "共同压缩输出 H（64 字节，十六进制）" : "Shared compression output H (64 bytes, hex)", pair.output],
+  ];
+
+  list.replaceChildren(...headerItems);
+  for (const [label, hex] of fields) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const value = document.createElement("dd");
+    const code = document.createElement("code");
+    code.textContent = hex;
+    value.append(code);
+    list.append(term, value);
+  }
+}
+
+const sha512Page = document.querySelector("[data-sha512]");
+if (sha512Page) {
+  translatePage({
+    pageTitle: "SHA-512 · 许愿式密码分析",
+    skip: "跳到正文",
+    project: "许愿式密码分析",
+    navigation: "网站导航",
+    results: "实证结果",
+    repository: "代码仓库",
+  });
+  for (const pair of sha512Pairs) {
+    const record = document.getElementById(`record-${pair.steps}`);
+    if (!record) continue;
+    record.querySelector("h2").textContent = sha512CaseName(pair);
+    renderSha512Values(record.querySelector("dl"), pair);
+  }
+}

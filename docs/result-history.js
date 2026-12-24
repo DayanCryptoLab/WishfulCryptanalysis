@@ -83,6 +83,16 @@ const resultHistory = (() => {
     title: "A Semi-Free-Start Collision for 42-Round SHA-256",
     url: "https://arxiv.org/abs/2612.35824",
   };
+  const dobraunig = {
+    author: "Dobraunig" + others, venue: "ASIACRYPT 2015",
+    title: "Analysis of SHA-512/224 and SHA-512/256",
+    url: "https://eprint.iacr.org/2016/374",
+  };
+  const eichlseder = {
+    author: "Eichlseder" + others, venue: "FSE 2014",
+    title: "Branching Heuristics in Differential Collision Search with Applications to SHA-512",
+    url: "https://eprint.iacr.org/2014/302",
+  };
   const yu2023 = {
     author: "Yu" + others, venue: "SAC 2023",
     title: "A Closer Look at the S-box: Deeper Analysis of Round-Reduced ASCON-HASH",
@@ -199,6 +209,11 @@ const resultHistory = (() => {
       prior: prior(43, "", zhao),
       related: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("Earlier record · 1 × RTX 3070", "更早纪录 · 单卡 RTX 3070")),
     },
+    "sha512-sfs-41": {
+      date: "2026-12-24",
+      prior: prior(39, "", dobraunig),
+      related: prior(38, "2^40.5", eichlseder, tr("Earlier record", "更早纪录")),
+    },
     "ascon-hash256-2": {
       date: "2026-12-23", note: tr("Full 320-bit state", "全 320 比特状态"),
       prior: prior(2, "2^62.6", yu2023, tr("Theoretical · Ascon-Hash", "理论估算 · Ascon-Hash")),
@@ -253,6 +268,9 @@ const resultUploads = (() => {
   });
   record("2026-12-24T14:09:38Z", "dc46a138d3804d8cbcf11c53b7e3a75691eda4a5", {
     "sha256-sfs-45": 45,
+  });
+  record("2026-12-24T14:36:44Z", "4fc7b76400b3b0c801ca72c9076ecbbe1376839c", {
+    "sha512-sfs-41": 41,
   });
   return uploads;
 })();

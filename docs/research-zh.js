@@ -10,7 +10,7 @@ const researchAuthors = {
 };
 
 translatePage({
-  description: "许愿式密码分析研究报告及 Keccak、AES、RIPEMD、SHA-256 和 Ascon 的实测结果。",
+  description: "许愿式密码分析研究报告及 Keccak、AES、RIPEMD、SHA-2 和 Ascon 的实测结果。",
   pageTitle: "许愿式密码分析 · 研究与实证结果",
   skip: "跳到正文",
   project: "许愿式密码分析",
@@ -36,7 +36,7 @@ translatePage({
   keccakResults: "Keccak 实证结果",
   aesTracks: "AES 赛道",
   ripemdResults: "RIPEMD 实证结果",
-  sha256Results: "SHA-256 实证结果",
+  sha2Results: "SHA-2 实证结果",
   asconResults: "Ascon 实证结果",
   research: "研究方法",
   methodTitle: "从研究结论到可核验的见证",
