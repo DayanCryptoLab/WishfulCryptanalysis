@@ -1,5 +1,16 @@
 const sha256Pairs = [
   {
+    rounds: 45,
+    cv: "724405547a26e34e5f29dc65e0bcc5eaad06c08ef950be4d63f0e39e124fe773",
+    message1:
+      "c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e956c6aaf119f369dfb" +
+      "568e79885ffe53cd3c079e22a2f8f7f4b903e78796f27f49897475f32d3d7880",
+    message2:
+      "c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e950117acc66558839d" +
+      "35ae82c7f56bc4562fd25a2982f8f7f43903e78796f27f49897475f3b9b80666",
+    output: "238e6e1908426cde677e6864738cc9aee41d50b878848928c4300821ccea5d5d",
+  },
+  {
     rounds: 44,
     workLog2: 36,
     cv: "187c6167e04ccc958e326ac713794c082d57e4ddd1e1866912fe27fe19d25e01",
@@ -18,18 +29,22 @@ function sha256CaseName({ rounds }) {
 }
 
 function renderSha256Values(list, pair) {
-  const workLabel = document.createElement("dt");
-  workLabel.textContent = isChinese ? "估算时间复杂度" : "Estimated time complexity";
-  const work = document.createElement("dd");
-  const workSup = document.createElement("sup");
-  workSup.textContent = String(pair.workLog2);
-  work.append(
-    isChinese ? "约 2" : "≈ 2",
-    workSup,
-    isChinese
-      ? ` 次等效 ${pair.rounds} 轮压缩函数调用`
-      : ` equivalent ${pair.rounds}-round compression function calls`
-  );
+  const headerItems = [];
+  if (pair.workLog2 != null) {
+    const workLabel = document.createElement("dt");
+    workLabel.textContent = isChinese ? "估算时间复杂度" : "Estimated time complexity";
+    const work = document.createElement("dd");
+    const workSup = document.createElement("sup");
+    workSup.textContent = String(pair.workLog2);
+    work.append(
+      isChinese ? "约 2" : "≈ 2",
+      workSup,
+      isChinese
+        ? ` 次等效 ${pair.rounds} 轮压缩函数调用`
+        : ` equivalent ${pair.rounds}-round compression function calls`
+    );
+    headerItems.push(workLabel, work);
+  }
 
   const specLabel = document.createElement("dt");
   specLabel.textContent = isChinese ? "压缩函数定义" : "Compression function specification";
@@ -40,15 +55,16 @@ function renderSha256Values(list, pair) {
     spec.append(
       `标准 SHA-256 压缩函数（r = 0..${pair.rounds - 1}），输出 (cv + S_${pair.rounds}) mod 2`,
       modSup,
-      "，大端 32 比特字"
+      `，大端 32 比特字；第 ${pair.rounds + 1} 轮输出不再碰撞`
     );
   } else {
     spec.append(
       `Standard FIPS 180-4 SHA-256 compression function (r = 0..${pair.rounds - 1}), output (cv + S_${pair.rounds}) mod 2`,
       modSup,
-      ", big-endian 32-bit words"
+      `, big-endian 32-bit words; outputs differ after ${pair.rounds + 1} rounds`
     );
   }
+  headerItems.push(specLabel, spec);
 
   const fields = [
     [
@@ -60,7 +76,7 @@ function renderSha256Values(list, pair) {
     [isChinese ? "共同压缩输出（32 字节，十六进制）" : "Shared compression output (32 bytes, hex)", pair.output],
   ];
 
-  list.replaceChildren(workLabel, work, specLabel, spec);
+  list.replaceChildren(...headerItems);
   for (const [label, hex] of fields) {
     const term = document.createElement("dt");
     term.textContent = label;

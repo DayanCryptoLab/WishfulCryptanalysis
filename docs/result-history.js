@@ -189,6 +189,11 @@ const resultHistory = (() => {
     "ripemd160-50": { date: "2026-12-15", prior: hash45 },
     "ripemd160-48": { date: "2026-12-13", prior: hash42, related: sameDay },
     "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
+    "sha256-sfs-45": {
+      date: "2026-12-24",
+      prior: prior(43, "", zhao),
+      related: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("Earlier record · 1 × RTX 3070", "更早纪录 · 单卡 RTX 3070")),
+    },
     "sha256-sfs-44": {
       date: "2026-12-24", cost: "≈2^36",
       prior: prior(43, "", zhao),
@@ -245,6 +250,9 @@ const resultUploads = (() => {
   });
   record("2026-12-24T09:03:02Z", "e82755ca6e66ad2a52c281ea17c63791865bd8b6", {
     "sha256-sfs-44": 44,
+  });
+  record("2026-12-24T14:09:38Z", "dc46a138d3804d8cbcf11c53b7e3a75691eda4a5", {
+    "sha256-sfs-45": 45,
   });
   return uploads;
 })();
