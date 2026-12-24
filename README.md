@@ -4,9 +4,9 @@
 
 **Dayan (大衍) Cryptography Lab, Tsinghua University**
 
-Practical results for AES, Keccak, RIPEMD, SHA-256, SM3, and Ascon.
+Practical results for AES, Keccak, RIPEMD, SHA-2, SM3, and Ascon.
 
-[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SHA-256 collisions](#sha-256-collisions) · [SM3 collisions](#sm3-collisions) · [Ascon collisions](#ascon-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
+[Website source](docs/) · [Tianwen Agent](#tianwen-agent) · [AES challenges](#aes-challenges) · [Keccak leaderboard](#keccak-challenges) · [RIPEMD collisions](#ripemd-collisions) · [SHA-256 collisions](#sha-256-collisions) · [SHA-512 collisions](#sha-512-collisions) · [SM3 collisions](#sm3-collisions) · [Ascon collisions](#ascon-collisions) · [Verify the results](#verify-the-results) · [Citation](#citation)
 
 Open `docs/index.html` from a local checkout to preview the research site. The interactive AES leaderboard is at `docs/aes.html`.
 
@@ -16,7 +16,7 @@ The original project materials may be used, modified, and redistributed for nonc
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
 >
-> The [SHA-256 results](#sha-256-collisions) include a **45-round** semi-free-start collision in the compression function. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
+> The [SHA-256](#sha-256-collisions) and [SHA-512](#sha-512-collisions) results include **45-round** and **41-step** semi-free-start collisions in the compression functions, respectively. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
 
 ## Tianwen Agent
 
@@ -287,6 +287,37 @@ c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e950117acc66558839d35ae82c7f56bc456
 
 ```text
 8970ed595c485506b2e31691bfdec12f0646108c85af1d5362cf784a1ee7818c92e076febe9c3153609ab44bde8287e21104385681f16fdeae4b1f7710637d4e
+```
+
+</details>
+
+## SHA-512 collisions
+
+The SHA-512 result covers a semi-free-start (SFS) collision in the reduced-step FIPS 180-4 SHA-512 compression function (`r = 0..40`, feed-forward output `(C + S_41) mod 2^64`). Values are encoded as big-endian 64-bit words.
+
+| Collision | Shared output (hex) | Verification |
+| :--- | :--- | :--- |
+| [SHA-512 · 41-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha512.html#record-41) | `0b448be61ce5bf547d2b7f3018548574e3cb332fda7774d021382b2db90f37639f8e51e35106bbe5205b07848a181e0761f136670c3fe28a625ea4db4ef91410` | Independently verified (diverges after 42 steps) |
+
+<details>
+<summary>SHA-512 · 41-step witness (chaining value and message pair, hex)</summary>
+
+**Chaining value (`C != IV`, 64 bytes)**
+
+```text
+2bcfd54480890f7e7d286b72f3d1a9e81e6b3f02552a026936f03165e655348170ea3d6ca84b64be77c49a66cac95d832c0c8b49159de9c324cb5187303f7be7
+```
+
+**Message 1 (128 bytes)**
+
+```text
+6328f8d4f46ef1e47a22540d48365f40af3619da9f10fa36486966787cfc4348c10cd317e7058e147c047afbbc360f1cc94f2a1e434933540abd813f9675b0013603a4466af3a2f7a8485f536b0541c48a21f4dcb049a66c915f68dc0e8ae7615f9952bc0340d0058a693a945e185f9606833fab23d26681a2622dd08c677ff8
+```
+
+**Message 2 (128 bytes)**
+
+```text
+c45bd1978e333c367d184dcc94737f798a9daad3072be0d2e9fb5b2c77b0df51deef886d81ea27cea6ee84dda23911afa41fc09d758185c5ca580f18e0cd472d93eaef8c4355a126ba766d6bb60f426fd021d0541d9945ff7b22382f0e2a675f91b7d6585dc0d0091170454dde185f96f6b1ba2b23d26681825fadd08c677ff8
 ```
 
 </details>
