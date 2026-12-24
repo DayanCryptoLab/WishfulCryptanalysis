@@ -52,7 +52,20 @@ function currentResearchResults(paper, aes) {
     detailUrl: localizedUrl(`ripemd${pair.bits}.html#record-${pair.steps}`, siteLanguage),
   }));
 
-  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd];
+  const sha256 = (typeof sha256Pairs !== "undefined" ? sha256Pairs : []).map((pair) => ({
+    id: `sha256-sfs-${pair.rounds}`,
+    family: "sha256",
+    name: "SHA-256",
+    track: isChinese ? "半自由起始碰撞（SFS）" : "Semi-free-start collision (SFS)",
+    rounds: pair.rounds,
+    title: `SHA-256 · ${sha256CaseName(pair)}`,
+    instance: isChinese ? "两条 64 字节不同消息共享自选 256 比特链值" : "Two distinct 64-byte messages sharing a chosen 256-bit chaining value",
+    scope: "compression",
+    sha256Pair: pair,
+    detailUrl: localizedUrl(`sha256.html#record-${pair.rounds}`, siteLanguage),
+  }));
+
+  return [...paper.filter(({ family }) => family === "keccak"), ...currentAes, ...ripemd, ...sha256];
 }
 
 function initializeResearchResults(allResults) {
@@ -216,7 +229,7 @@ function initializeResearchResults(allResults) {
   let selected;
   const rows = results.map((result) => {
     const link = document.createElement("a");
-    link.href = result.pair ? result.detailUrl : "#evidence";
+    link.href = (result.pair || result.sha256Pair) ? result.detailUrl : "#evidence";
     link.className = "result-link";
     const row = makeRow(result, link);
     link.addEventListener("click", (event) => {
@@ -271,12 +284,17 @@ function initializeResearchResults(allResults) {
     selected = result;
     select.value = result.id;
     showRelatedWork(result);
-    evidenceBody.hidden = Boolean(result.pair);
-    pairPanel.hidden = !result.pair;
+    const hasPairPanel = Boolean(result.pair || result.sha256Pair);
+    evidenceBody.hidden = hasPairPanel;
+    pairPanel.hidden = !hasPairPanel;
     if (result.pair) {
       pairLink.href = result.detailUrl;
       pairLink.textContent = result.title;
       renderRipemdValues(pairPanel.querySelector("dl"), result.pair);
+    } else if (result.sha256Pair) {
+      pairLink.href = result.detailUrl;
+      pairLink.textContent = result.title;
+      renderSha256Values(pairPanel.querySelector("dl"), result.sha256Pair);
     } else {
       showResearchDetails(result);
     }
@@ -326,12 +344,14 @@ function initializeResearchResults(allResults) {
 
   body.replaceChildren(...rows.map(({ row }) => row));
   document.getElementById("practical-total").textContent = allResults.length;
-  for (const family of ["keccak", "aes", "ripemd"]) {
+  for (const family of ["keccak", "aes", "ripemd", "sha256"]) {
     document.getElementById(`${family}-total`).textContent = allResults.filter(result => result.family === family).length;
   }
   const url = new URL(location.href);
   const requestedFamily = url.searchParams.get("family");
-  const initialFamily = ["ripemd128", "ripemd160"].includes(requestedFamily) ? "ripemd" : requestedFamily;
+  let initialFamily = requestedFamily;
+  if (["ripemd128", "ripemd160"].includes(requestedFamily)) initialFamily = "ripemd";
+  else if (["sha2", "sha-256"].includes(requestedFamily)) initialFamily = "sha256";
   const supported = filters.some((button) => button.dataset.family === initialFamily);
   if (requestedFamily !== null && !supported) {
     url.searchParams.delete("family");

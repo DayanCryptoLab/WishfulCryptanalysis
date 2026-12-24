@@ -73,6 +73,11 @@ const resultHistory = (() => {
     title: "Practical Collision Attack on 45-step RIPEMD-160",
     url: "https://eprint.iacr.org/2026/3312",
   };
+  const benisek = {
+    author: "Benisek", venue: "arXiv:2612.35824",
+    title: "A Semi-Free-Start Collision for 42-Round SHA-256",
+    url: "https://arxiv.org/abs/2612.35824",
+  };
 
   const prior = (rounds, cost, source, note = "") => ({ rounds, cost, source, note });
   const qiao800 = prior(5, tr("2^35 search", "搜索量 2^35"), qiao, tr("Unequal lengths", "消息不等长"));
@@ -174,6 +179,10 @@ const resultHistory = (() => {
     "ripemd160-50": { date: "2026-12-15", prior: hash45 },
     "ripemd160-48": { date: "2026-12-13", prior: hash42, related: sameDay },
     "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
+    "sha256-sfs-44": {
+      date: "2026-12-24", cost: "≈2^36",
+      prior: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("1 × RTX 3070", "单卡 RTX 3070")),
+    },
   };
 })();
 
@@ -215,6 +224,9 @@ const resultUploads = (() => {
   });
   record("2026-12-19T05:42:04Z", "9e7c6e45b1798c32cce5f7ea5de693bb151f599c", {
     "aes-1A-256": 12, "aes-1B-256": 8, "aes-1C-192": 8,
+  });
+  record("2026-12-24T09:03:02Z", "e82755ca6e66ad2a52c281ea17c63791865bd8b6", {
+    "sha256-sfs-44": 44,
   });
   return uploads;
 })();
