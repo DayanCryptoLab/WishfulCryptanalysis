@@ -16,7 +16,7 @@ The original project materials may be used, modified, and redistributed for nonc
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
 >
-> The [SHA-256 results](#sha-256-collisions) include a **44-round** semi-free-start collision in the compression function. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
+> The [SHA-256 results](#sha-256-collisions) include a **45-round** semi-free-start collision in the compression function. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
 
 ## Tianwen Agent
 
@@ -238,11 +238,35 @@ b3edd02cb2112c1406ce0dcf810b6e5c80488e8ce1500eb9bb49a501d7aa003a25390204c8ce27b2
 
 ## SHA-256 collisions
 
-The SHA-256 result covers a semi-free-start (SFS) collision in the reduced-round FIPS 180-4 SHA-256 compression function (`r = 0..43`, feed-forward output `(cv + S_44) mod 2^32`). Values are encoded as big-endian 32-bit words.
+The SHA-256 results cover semi-free-start (SFS) collisions in the reduced-round FIPS 180-4 SHA-256 compression function (`r = 0..N-1`, feed-forward output `(cv + S_N) mod 2^32`). Values are encoded as big-endian 32-bit words.
 
 | Collision | Shared output (hex) | Estimated time complexity |
 | :--- | :--- | :--- |
+| [SHA-256 · 45-round semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha256.html#record-45) | `238e6e1908426cde677e6864738cc9aee41d50b878848928c4300821ccea5d5d` | Not reported |
 | [SHA-256 · 44-round semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha256.html#record-44) | `75fc4e06f5a06f6c2d0056a2c5146359fa3a7da0cf42495003d35490809bad97` | ≈ 2<sup>36</sup> |
+
+<details>
+<summary>SHA-256 · 45-round witness (chaining value and message pair, hex)</summary>
+
+**Chaining value (`cv != IV`, 32 bytes)**
+
+```text
+724405547a26e34e5f29dc65e0bcc5eaad06c08ef950be4d63f0e39e124fe773
+```
+
+**Message 1 (64 bytes)**
+
+```text
+c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e956c6aaf119f369dfb568e79885ffe53cd3c079e22a2f8f7f4b903e78796f27f49897475f32d3d7880
+```
+
+**Message 2 (64 bytes)**
+
+```text
+c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e950117acc66558839d35ae82c7f56bc4562fd25a2982f8f7f43903e78796f27f49897475f3b9b80666
+```
+
+</details>
 
 <details>
 <summary>SHA-256 · 44-round witness (chaining value and message pair, hex)</summary>
