@@ -73,6 +73,11 @@ const resultHistory = (() => {
     title: "Practical Collision Attack on 45-step RIPEMD-160",
     url: "https://eprint.iacr.org/2026/3312",
   };
+  const zhao = {
+    author: "Zhao" + others, venue: "ePrint 2026/3415",
+    title: "The First Practical Semi-Free-Start Collision on 43-Step SHA-256",
+    url: "https://eprint.iacr.org/2026/3415",
+  };
   const benisek = {
     author: "Benisek", venue: "arXiv:2612.35824",
     title: "A Semi-Free-Start Collision for 42-Round SHA-256",
@@ -186,7 +191,8 @@ const resultHistory = (() => {
     "ripemd160-47": { date: "2026-12-13", prior: hash42, related: sameDay },
     "sha256-sfs-44": {
       date: "2026-12-24", cost: "≈2^36",
-      prior: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("1 × RTX 3070", "单卡 RTX 3070")),
+      prior: prior(43, "", zhao),
+      related: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("Earlier record · 1 × RTX 3070", "更早纪录 · 单卡 RTX 3070")),
     },
     "ascon-hash256-2": {
       date: "2026-12-23", note: tr("Full 320-bit state", "全 320 比特状态"),
