@@ -1,5 +1,27 @@
 const sha512Pairs = [
   {
+    steps: 42,
+    cv:
+      "41c8ec26d07277b8785a13d2a7e53477ab48fc809c8bdd04ab0a4ac7adc30070" +
+      "b04736cdb9c44eff874e3671b469d6c935ebbc5fe833aee4e53770a2ffbec888",
+    message1:
+      "fae7646d9434f102cfbfbde841600ccd4c2b62a68f756aeec98ed24b6f8154c6" +
+      "3991a42bfc60bedc20d3fe0ff279791d4fa3ec0ce4623f67e5b581949557394c" +
+      "a994caf4ea6d6c5e705226fe2b8e6c570957c2231b78631a7f9059f2e6a37e82" +
+      "eb589c90d0b224acc0d63bafa5ecbf0e460c90f51d864f8d4bdd1f6557f8078c",
+    message2:
+      "fae7646d9434f102cfbfbde841600ccd1a004686f65419dd72c35f94cc357769" +
+      "3e1767c2c48b811285e979cd109da4477885b65c5823d56e541c6f926bdd502c" +
+      "a74747dfe348642ecfaf32fc357e5c57432cf090df829d1e00e4804afee61503" +
+      "f05adde7d12aa4aec2de8bb1e76cbf0a4e2cd1759d864f8d5bfd5fe557f8078c",
+    output:
+      "142ce86008a838f4d1c1a30cc7d755e5695458ca18cb1045a25c7f2ef2dc09ee" +
+      "07f29e9941b82a1331abf9b281ceeef2cc18f24c7a1fc9c4e0a826706a62e6c0",
+    paddedOutput:
+      "41cfe387148f566ebeeecb53c8a3c6978e93c42aaedcd71f2df6413fc366a523" +
+      "99ce528f25212421b94979ca20818fd47647240d2edff84cf4c16db7b3973e63",
+  },
+  {
     steps: 41,
     cv:
       "2bcfd54480890f7e7d286b72f3d1a9e81e6b3f02552a026936f03165e6553481" +
@@ -71,6 +93,14 @@ function renderSha512Values(list, pair) {
     [isChinese ? "消息 2（128 字节，十六进制）" : "Message 2 (128 bytes, hex)", pair.message2],
     [isChinese ? "共同压缩输出 H（64 字节，十六进制）" : "Shared compression output H (64 bytes, hex)", pair.output],
   ];
+  if (pair.paddedOutput) {
+    fields.push([
+      isChinese
+        ? `填充后 ${pair.steps} 步哈希 H_${pair.steps}(pad)（64 字节，十六进制）`
+        : `Padded ${pair.steps}-step hash H_${pair.steps}(pad) (64 bytes, hex)`,
+      pair.paddedOutput,
+    ]);
+  }
 
   list.replaceChildren(...headerItems);
   for (const [label, hex] of fields) {
