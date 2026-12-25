@@ -16,7 +16,7 @@ The original project materials may be used, modified, and redistributed for nonc
 >
 > AES-128-MMO reaches **7 rounds** for semi-free-start collisions and **6 rounds** for a fixed-IV collision. Keccak with an 800-bit state reaches **6 rounds** on the official collision leaderboard. The 200-bit Keccak contest preimage is **477 bits** long, down from the published 517-bit solution.
 >
-> The [SHA-256](#sha-256-collisions) and [SHA-512](#sha-512-collisions) results include **45-round** and **41-step** semi-free-start collisions in the compression functions, respectively. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
+> The [SHA-256](#sha-256-collisions) and [SHA-512](#sha-512-collisions) results include **45-round** and **42-step** semi-free-start collisions in the compression functions, respectively. The [SM3 results](#sm3-collisions) include a **29-round** semi-free-start collision in the compression function. The [Ascon results](#ascon-collisions) include a **2-round** standard-IV collision for Ascon-Hash256.
 
 ## Tianwen Agent
 
@@ -293,11 +293,41 @@ c89e4cb62f6beafc9083dfc114d766a0b3720402227a2e950117acc66558839d35ae82c7f56bc456
 
 ## SHA-512 collisions
 
-The SHA-512 result covers a semi-free-start (SFS) collision in the reduced-step FIPS 180-4 SHA-512 compression function (`r = 0..40`, feed-forward output `(C + S_41) mod 2^64`). Values are encoded as big-endian 64-bit words.
+The SHA-512 results cover semi-free-start (SFS) collisions in the reduced-step FIPS 180-4 SHA-512 compression function (`r = 0..N-1`, feed-forward output `(C + S_N) mod 2^64`). Values are encoded as big-endian 64-bit words.
 
 | Collision | Shared output (hex) | Verification |
 | :--- | :--- | :--- |
+| [SHA-512 · 42-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha512.html#record-42) | `142ce86008a838f4d1c1a30cc7d755e5695458ca18cb1045a25c7f2ef2dc09ee07f29e9941b82a1331abf9b281ceeef2cc18f24c7a1fc9c4e0a826706a62e6c0` | Independently verified (diverges after 43 steps; padded hash matches) |
 | [SHA-512 · 41-step semi-free-start collision in the compression function](https://dayancryptolab.github.io/WishfulCryptanalysis/sha512.html#record-41) | `0b448be61ce5bf547d2b7f3018548574e3cb332fda7774d021382b2db90f37639f8e51e35106bbe5205b07848a181e0761f136670c3fe28a625ea4db4ef91410` | Independently verified (diverges after 42 steps) |
+
+<details>
+<summary>SHA-512 · 42-step witness (chaining value, message pair, and padded hash, hex)</summary>
+
+**Chaining value (`CV != IV`, 64 bytes)**
+
+```text
+41c8ec26d07277b8785a13d2a7e53477ab48fc809c8bdd04ab0a4ac7adc30070b04736cdb9c44eff874e3671b469d6c935ebbc5fe833aee4e53770a2ffbec888
+```
+
+**Message 1 (128 bytes)**
+
+```text
+fae7646d9434f102cfbfbde841600ccd4c2b62a68f756aeec98ed24b6f8154c63991a42bfc60bedc20d3fe0ff279791d4fa3ec0ce4623f67e5b581949557394ca994caf4ea6d6c5e705226fe2b8e6c570957c2231b78631a7f9059f2e6a37e82eb589c90d0b224acc0d63bafa5ecbf0e460c90f51d864f8d4bdd1f6557f8078c
+```
+
+**Message 2 (128 bytes)**
+
+```text
+fae7646d9434f102cfbfbde841600ccd1a004686f65419dd72c35f94cc3577693e1767c2c48b811285e979cd109da4477885b65c5823d56e541c6f926bdd502ca74747dfe348642ecfaf32fc357e5c57432cf090df829d1e00e4804afee61503f05adde7d12aa4aec2de8bb1e76cbf0a4e2cd1759d864f8d5bfd5fe557f8078c
+```
+
+**Padded 42-step hash `H_42(pad)` (64 bytes)**
+
+```text
+41cfe387148f566ebeeecb53c8a3c6978e93c42aaedcd71f2df6413fc366a52399ce528f25212421b94979ca20818fd47647240d2edff84cf4c16db7b3973e63
+```
+
+</details>
 
 <details>
 <summary>SHA-512 · 41-step witness (chaining value and message pair, hex)</summary>
