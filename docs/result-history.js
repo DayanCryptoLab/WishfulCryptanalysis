@@ -209,6 +209,11 @@ const resultHistory = (() => {
       prior: prior(43, "", zhao),
       related: prior(42, tr("335.8 s", "335.8 秒"), benisek, tr("Earlier record · 1 × RTX 3070", "更早纪录 · 单卡 RTX 3070")),
     },
+    "sha512-sfs-44": {
+      date: "2026-12-25",
+      prior: prior(39, "", dobraunig),
+      related: prior(38, "2^40.5", eichlseder, tr("Earlier record", "更早纪录")),
+    },
     "sha512-sfs-43": {
       date: "2026-12-24",
       prior: prior(39, "", dobraunig),
@@ -287,6 +292,9 @@ const resultUploads = (() => {
   });
   record("2026-12-25T04:04:15Z", "f5930394905f1824f02c7c5fbd3a9f23e5c35838", {
     "sha512-sfs-43": 43,
+  });
+  record("2026-12-26T02:47:46Z", "f436e3bbc56770028f791559f8e5da71d54ec06f", {
+    "sha512-sfs-44": 44,
   });
   return uploads;
 })();
